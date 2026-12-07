@@ -1,0 +1,261 @@
+export const features = [
+  [
+    'Enhanced Consent Architecture',
+    'Every visitor has a genuine intention to engage with the brand.',
+    'Confirm each prompt.',
+    'Even the total number of steps changes.',
+  ],
+  [
+    'Revolutionary Loading Technology',
+    'Anticipatory engagement gives patients more time to reflect.',
+    'Watch the percentage and time estimate.',
+    'Progress goes backwards, then reaches 103%.',
+  ],
+  [
+    'Personalised Internet Speed',
+    'Unused bandwidth represents wasted potential.',
+    'Choose Extremely fast.',
+    'A faster connection gets more to download.',
+  ],
+  [
+    'Website Opening Hours',
+    'Our digital presence is aligned with operational availability.',
+    'Watch the reopening countdown.',
+    'The website takes a legally mandated lunch break.',
+  ],
+  [
+    'Minimalist Mega Menu',
+    'Every page is just one click away.',
+    'Open the hamburger menu and scroll in both directions.',
+    'The menu has about 250 links.',
+  ],
+  [
+    'Personalised Navigation',
+    'Returning patients enjoy a fresh experience on every visit.',
+    'Close and reopen the hamburger menu.',
+    'Links move to a new location on every opening.',
+  ],
+  [
+    'Intelligent Scroll Retention',
+    'Keep visitors engaged with the most important content.',
+    'Scroll down repeatedly.',
+    'The page pushes back.',
+  ],
+  [
+    'Maximum Branding Consistency',
+    'Our brand is impossible to overlook.',
+    'Scroll down until the logo fills the screen.',
+    'The clinic disappears behind its own branding.',
+  ],
+  [
+    'Inclusive Typography',
+    'Our strategy caters to a wide range of visual preferences.',
+    'Compare the treatment information and copyright.',
+    'The copyright is the largest text on the page.',
+  ],
+  [
+    'Mobile-First Design',
+    'Visitors always use the most appropriate device.',
+    'Switch the device preview.',
+    'Each device insists on the other.',
+  ],
+  [
+    'Before-and-After Gallery',
+    'We deliver highly noticeable transformations.',
+    'Drag the comparison slider.',
+    'Both images move together and the result looks worse.',
+  ],
+  [
+    'AI Treatment Recommendation Engine',
+    'Our AI identifies opportunities patients may not have considered.',
+    'Choose a concern and request a recommendation.',
+    'Every unrelated result earns 99.9% confidence.',
+  ],
+  [
+    'Transparent Pricing',
+    'Our entry-level pricing lowers the perceived barrier.',
+    'Open the price breakdown and expand the disclaimer.',
+    '£1 becomes £510.',
+  ],
+  [
+    'Meet Our Doctors',
+    'A highly diverse team of multidisciplinary specialists.',
+    'Compare the six profiles.',
+    'The portraits all show the same doctor.',
+  ],
+  [
+    'Patient Testimonials',
+    'Every review contributes positively to our rating.',
+    'Cycle through reviews.',
+    'Every complaint is five stars.',
+  ],
+  [
+    'Interactive Treatment Simulator',
+    'What you see is what you get.',
+    'Apply several treatments, then Undo.',
+    'Undo applies another treatment.',
+  ],
+  [
+    'Intelligent Booking Button',
+    'Our CTA qualifies patients based on determination.',
+    'Approach the button five times.',
+    'The button finally gives in.',
+  ],
+  [
+    'Comprehensive Consultation Form',
+    'Only the most committed enquiries make it through.',
+    'Use presenter Auto-fill Demo Data, then submit.',
+    'A validation error clears all 84 fields.',
+  ],
+  [
+    'Date-of-Birth Selector',
+    'Patients cannot accidentally type an invalid date.',
+    'Page backwards a month at a time.',
+    'The calendar starts in December 2026.',
+  ],
+  [
+    'Advanced CAPTCHA',
+    'We eliminate both bots and genuine human visitors.',
+    'Select an image, then retry.',
+    'Every selection fails.',
+  ],
+  [
+    'Appointment Availability',
+    'Our booking system communicates exceptional demand.',
+    'Select a date in December 2047.',
+    'The next availability moves to January 2048.',
+  ],
+  [
+    'Advanced Exit-Intent Technology',
+    'Emotionally intelligent retention creates personal reflection.',
+    'Move to the top of the window or simulate exit.',
+    'The clinic notes your lack of commitment.',
+  ],
+  [
+    'Search Engine Invisibility',
+    'Exclusivity makes patients feel privileged to discover us.',
+    'Run the simulated Google search.',
+    'The clinic has no results.',
+  ],
+  [
+    'Maximum Keyword Optimisation',
+    'We eliminated words that do not contribute to rankings.',
+    'Run the density analysis.',
+    'Almost every word is a keyword.',
+  ],
+  [
+    'Internal Website Search',
+    'Patients are encouraged to explore the wider portfolio.',
+    'Search for Botox, Contact, Pricing, Doctors or Aesthetica 404.',
+    'Each search leads somewhere unhelpful.',
+  ],
+  [
+    'Performance Optimisation Dashboard',
+    'All strategic performance objectives have been exceeded.',
+    'Filter periods and inspect charts.',
+    'Failing metrics all receive green indicators.',
+  ],
+  [
+    'Granular Cookie Consent',
+    'Every visitor has unprecedented control.',
+    'Manage preferences, reject all or accept all.',
+    'There are 347 toggles and no easy exit.',
+  ],
+  [
+    'Newsletter Retention System',
+    'Visitors get multiple opportunities to engage.',
+    'Close each popup in turn.',
+    'The invitation returns once more.',
+  ],
+  [
+    'Advanced AI Customer Support',
+    'We automate 100% of unresolved enquiries.',
+    'Ask one of the sample questions.',
+    'The assistant sends you back to itself.',
+  ],
+  [
+    'Multilingual Support',
+    'A truly international browsing experience.',
+    'Select English, German or Surprise me.',
+    'The visible language ignores your choice.',
+  ],
+  [
+    'Customer Satisfaction Survey',
+    'Our research confirms 100% satisfaction.',
+    'Choose any answer and submit.',
+    'All responses count as praise.',
+  ],
+  [
+    'Sustainable Web Development',
+    'Sustainability takes priority over commercial objectives.',
+    'Start the countdown and wait 30 seconds.',
+    'The site shuts down and clears progress.',
+  ],
+  [
+    'Advanced Cybersecurity',
+    'We protect information by preventing access.',
+    'Submit a made-up password.',
+    'New requirements appear while strength stays at 0%.',
+  ],
+  [
+    'Maximum Image Quality',
+    'Why compromise when the patient cannot see the difference?',
+    'Reload the image in horizontal strips.',
+    'A 16-pixel icon is billed at 847 MB.',
+  ],
+  [
+    'Forward-Thinking Navigation',
+    'Our architecture discourages regression.',
+    'Click the simulated Back button.',
+    'You move two pages forward.',
+  ],
+  [
+    'Advanced Error Handling',
+    'Technical failures become personal growth opportunities.',
+    'Try returning to the homepage.',
+    'The button leads to another error.',
+  ],
+] as const
+
+export const treatments = [
+  ['Face', 'Subtle refinement. Unmistakably you.', 'face', 11],
+  ['Body', 'Considered care for every contour.', 'body', 16],
+  ['Skin', 'A brighter, healthier-looking complexion.', 'skin', 13],
+  [
+    'Plastic surgery',
+    'A thoughtful approach to surgical aesthetics.',
+    'doctor',
+    14,
+  ],
+] as const
+
+export const consent = [
+  ['Are you sure you want to enter this website?', 'Unfortunately, yes'],
+  ['Are you 100% sure?', 'I am 100% sure'],
+  ['Are you absolutely certain?', 'I accept my fate'],
+  [
+    'Have you discussed this decision with your family?',
+    'My family has approved',
+  ],
+  [
+    'Is everyone in the room comfortable with your decision?',
+    'I have consulted the room',
+  ],
+  [
+    'Are you emotionally prepared for what comes next?',
+    'I have prepared emotionally',
+  ],
+  [
+    'Have you considered the long-term consequences?',
+    'I accept the consequences',
+  ],
+  ['Would you like to reconsider?', 'Proceed against my better judgment'],
+  [
+    'This is your final opportunity to leave.',
+    'I decline my final opportunity',
+  ],
+  [
+    'Congratulations. You are now eligible to begin loading the website.',
+    'Begin the loading process',
+  ],
+]

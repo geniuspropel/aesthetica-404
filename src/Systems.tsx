@@ -1,0 +1,591 @@
+import { useEffect, useState } from 'react'
+import { Check, Shield, Wifi, X } from 'lucide-react'
+import { consent } from './catalog'
+import { picture } from './Clinical'
+
+export function Consent({ done }: { done: () => void }) {
+  const [step, setStep] = useState(0)
+  return (
+    <>
+      <span className="eyebrow">
+        <Shield size={14} /> Secure entry · Step {step + 1} of{' '}
+        {step < 4 ? 8 : step < 8 ? 12 : 10}
+      </span>
+      <h2>{consent[step][0]}</h2>
+      <button
+        className="primary"
+        onClick={() => (step === 9 ? done() : setStep(step + 1))}
+      >
+        {consent[step][1]}
+      </button>
+    </>
+  )
+}
+const loadValues = [0, 35, 78, 99, 99.1, 99.2, 12, 87, 103, 103]
+const loadText = [
+  'Optimising the optimisation process…',
+  'Loading the loading screen…',
+  'Downloading high-resolution whitespace…',
+  'Contacting the developer…',
+  'Waiting for stakeholder approval…',
+  'Compressing uncompressed files…',
+  'Rechecking the previous percentage…',
+  'Estimated time remaining: 3–5 business days.',
+  'Estimated time remaining: 3–5 business days.',
+  'Calculating remaining loading time…',
+]
+export function Loading({ done }: { done: () => void }) {
+  const [step, setStep] = useState(0)
+  useEffect(() => {
+    const timer = setTimeout(
+      () => (step === 9 ? done() : setStep(step + 1)),
+      step === 9 ? 1600 : 820,
+    )
+    return () => clearTimeout(timer)
+  }, [step, done])
+  return (
+    <>
+      <span className="eyebrow">Aesthetica 404 · Starting up</span>
+      <h2>
+        {step === 9
+          ? 'Calculating remaining loading time…'
+          : loadValues[step] + '%'}
+      </h2>
+      <progress max={103} value={loadValues[step]} />
+      <p role="status">{loadText[step]}</p>
+    </>
+  )
+}
+export function Speed({ done }: { done: () => void }) {
+  const [chosen, setChosen] = useState(-1)
+  return (
+    <>
+      <span className="eyebrow">
+        <Wifi size={15} /> Connection preferences
+      </span>
+      <h2>Select your internet connection speed</h2>
+      <div className="controls wrap">
+        {['Slow', 'Medium', 'Fast', 'Extremely fast'].map((speed, i) => (
+          <button
+            key={speed}
+            aria-pressed={chosen === i}
+            onClick={() => setChosen(i)}
+          >
+            {speed}
+          </button>
+        ))}
+      </div>
+      {chosen >= 0 && (
+        <div className="result">
+          <p>
+            {chosen >= 2
+              ? 'Fast internet detected. Additional high-resolution assets have been enabled to maximise utilisation of your available bandwidth.'
+              : 'Your personalised download has been prepared.'}
+          </p>
+          <strong>
+            Simulated download:{' '}
+            {['25 MB', '480 MB', '4.7 GB', '847 GB'][chosen]}
+          </strong>
+          <p>
+            <button className="primary" onClick={done}>
+              Continue
+            </button>
+          </p>
+        </div>
+      )}
+    </>
+  )
+}
+export function Closed({
+  lunch = true,
+  forced,
+  reopen,
+}: {
+  lunch?: boolean
+  forced: boolean
+  reopen: () => void
+}) {
+  const now = new Date()
+  const reopening = new Date(now)
+  if (lunch) reopening.setHours(14, 0, 0, 0)
+  else {
+    reopening.setHours(9, 0, 0, 0)
+    if (now >= reopening) reopening.setDate(reopening.getDate() + 1)
+  }
+  const [seconds, setSeconds] = useState(() =>
+    forced
+      ? 43 * 60
+      : Math.max(0, Math.ceil((reopening.getTime() - now.getTime()) / 1000)),
+  )
+  useEffect(() => {
+    const t = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000)
+    return () => clearInterval(t)
+  }, [])
+  useEffect(() => {
+    if (!forced && !seconds) reopen()
+  }, [forced, seconds, reopen])
+  return (
+    <div className="closed">
+      <span className="eyebrow">Digital reception</span>
+      <h2>SORRY, THE WEBSITE IS CLOSED.</h2>
+      <p>
+        Opening hours · 9 AM–5 PM
+        <br />
+        Lunch break · 12 PM–2 PM
+      </p>
+      <p>
+        {lunch
+          ? 'Our website is currently enjoying its legally mandated lunch break.'
+          : 'Our website is outside its contracted opening hours.'}
+      </p>
+      <strong>
+        Reopens in {new Date((seconds || 0) * 1000).toISOString().slice(11, 19)}
+      </strong>
+    </div>
+  )
+}
+const cookieNames = [
+  'Essential cookies',
+  'Emotionally essential cookies',
+  'Cookies for future cookies',
+  'Cookie preference cookies',
+  'Christmas cookies',
+  'Cookies monitoring rejection of other cookies',
+]
+export function Cookies({ close }: { close: () => void }) {
+  const [mode, setMode] = useState('summary')
+  const [count, setCount] = useState(0)
+  return (
+    <>
+      <span className="eyebrow">Consent management</span>
+      <h2>
+        {
+          {
+            summary: 'Your cookie preferences',
+            manage: '347 individual cookie preferences',
+            reject: 'Why do you want to damage your browsing experience?',
+            accept: 'Would you like additional premium cookies?',
+          }[mode]
+        }
+      </h2>
+      {mode === 'summary' && (
+        <>
+          <p>
+            We use cookies to support the website and its emotional wellbeing.
+          </p>
+          <div className="controls wrap">
+            <button className="primary" onClick={() => setMode('accept')}>
+              Accept All
+            </button>
+            <button onClick={() => setMode('reject')}>Reject All</button>
+            <button onClick={() => setMode('manage')}>
+              Manage Preferences
+            </button>
+          </div>
+        </>
+      )}
+      <div hidden={mode !== 'manage'}>
+        <p>{count} enabled</p>
+        <div className="cookie-list">
+          {Array.from({ length: 347 }, (_, i) => (
+            <label key={i}>
+              <input
+                type="checkbox"
+                onChange={(e) =>
+                  setCount((c) => c + (e.target.checked ? 1 : -1))
+                }
+              />{' '}
+              {cookieNames[i % 6]} · {i + 1}
+            </label>
+          ))}
+        </div>
+        <div className="controls">
+          <button onClick={close}>Save preferences</button>
+          <button onClick={() => setMode('summary')}>Back</button>
+        </div>
+      </div>
+      {mode === 'reject' && (
+        <div className="controls wrap">
+          <button onClick={close}>Confirm damage</button>
+          <button onClick={() => setMode('summary')}>Reconsider</button>
+        </div>
+      )}
+      {mode === 'accept' && (
+        <div className="controls wrap">
+          <button onClick={close}>Add premium cookies</button>
+          <button onClick={close}>Regular cookies are enough</button>
+        </div>
+      )}
+    </>
+  )
+}
+export function Newsletter({ close }: { close: () => void }) {
+  const [step, setStep] = useState(0)
+  const next = () => (step === 3 ? close() : setStep(step + 1))
+  return (
+    <>
+      <button
+        className="modal-close icon-button"
+        aria-label="Close dialog"
+        onClick={next}
+      >
+        <X size={18} />
+      </button>
+      <span className="eyebrow">Aesthetica newsletter</span>
+      <h2>
+        {
+          [
+            'A little beauty in your inbox.',
+            'Why did you close our newsletter popup?',
+            'How satisfied were you with our popup experience?',
+            'One more opportunity to subscribe.',
+          ][step]
+        }
+      </h2>
+      {step % 3 === 0 ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault()
+            close()
+          }}
+        >
+          <label>
+            Fictional email
+            <input type="email" placeholder="alex@example.test" required />
+          </label>
+          <button className="primary">Subscribe (demo)</button>
+        </form>
+      ) : (
+        <label>
+          {step === 1 ? 'Reason' : 'Satisfaction'}
+          <select>
+            <option>
+              {step === 1
+                ? 'An insufficient number of popups'
+                : 'Extremely satisfied'}
+            </option>
+            <option>
+              {step === 1
+                ? 'I miss the newsletter already'
+                : 'Very extremely satisfied'}
+            </option>
+          </select>
+        </label>
+      )}
+      <button className="plain" onClick={next}>
+        Close {step === 2 ? 'survey' : 'popup'}
+      </button>
+    </>
+  )
+}
+const questions = [
+  'How much is Botox?',
+  'Can I book an appointment?',
+  'Can I speak to a human?',
+  'I need help with the chatbot.',
+]
+const replies = [
+  'Thank you for your question. Have you considered visiting our website?',
+  'I completely understand. Unfortunately, I am unable to understand your request.',
+  'Our human support team is currently being replaced by AI. Please try again in 2028.',
+  'For assistance with the chatbot, please contact our chatbot.',
+]
+export function Chat() {
+  const [input, setInput] = useState('')
+  const [messages, setMessages] = useState<[string, string][]>([])
+  const send = (question: string) => {
+    if (!question.trim()) return
+    setMessages([
+      ...messages,
+      [
+        question,
+        replies[
+          questions.findIndex(
+            (q) =>
+              q.toLowerCase().replace(/[?.]/g, '') ===
+              question.trim().toLowerCase().replace(/[?.]/g, ''),
+          )
+        ] || 'Have you tried closing the website and opening it again?',
+      ],
+    ])
+    setInput('')
+  }
+  return (
+    <div className="card staged chat">
+      <p>100% of unresolved customer enquiries successfully automated.</p>
+      <div className="chat-log" aria-live="polite">
+        <p>
+          Hello! I’m your advanced AI assistant. How can I complicate your
+          experience today?
+        </p>
+        {messages.map(([q, a], i) => (
+          <div key={i}>
+            <p className="question">{q}</p>
+            <p>{a}</p>
+          </div>
+        ))}
+      </div>
+      <div className="controls wrap">
+        {questions.map((q) => (
+          <button key={q} onClick={() => send(q)}>
+            {q}
+          </button>
+        ))}
+      </div>
+      <form
+        className="controls"
+        onSubmit={(e) => {
+          e.preventDefault()
+          send(input)
+        }}
+      >
+        <input
+          aria-label="Your question"
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
+        <button className="primary">Send</button>
+      </form>
+    </div>
+  )
+}
+export function Survey({
+  onVote,
+  samples,
+}: {
+  onVote: () => void
+  samples: number
+}) {
+  const [voted, setVoted] = useState(false)
+  return (
+    <div className="card staged">
+      <h2>How satisfied are you with the website?</h2>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          onVote()
+          setVoted(true)
+        }}
+      >
+        {[
+          'Extremely satisfied',
+          'Very extremely satisfied',
+          'Life-changing experience',
+          'Best website I have ever visited',
+        ].map((choice) => (
+          <label className="radio" key={choice}>
+            <input required type="radio" name="satisfaction" />
+            {choice}.
+          </label>
+        ))}
+        <button className="primary">Submit response</button>
+      </form>
+      {voted && (
+        <div className="result">
+          <h2>100% customer satisfaction</h2>
+          <progress max="100" value="100" />
+          <p>
+            {samples} demonstration {samples === 1 ? 'response' : 'responses'}{' '}
+            recorded.
+          </p>
+        </div>
+      )}
+    </div>
+  )
+}
+const requirements = [
+  'At least 47 characters.',
+  'Three Egyptian hieroglyphs.',
+  'One mathematical equation.',
+  'At least two uppercase letters.',
+  'One lowercase Roman numeral.',
+  'No characters previously used on the internet.',
+  'Must not resemble any password created by another human being.',
+]
+const absurd = [
+  'At least one silent letter that has never been pronounced.',
+  'Password must rhyme with the name of a retired browser.',
+  'Include the clinic’s favourite prime number.',
+  'One character must have no Unicode representation.',
+]
+export function Password() {
+  const [tries, setTries] = useState(0)
+  return (
+    <div className="card staged">
+      <h2>Create a new password</h2>
+      <ul>
+        {[
+          ...requirements,
+          ...Array.from(
+            { length: tries },
+            (_, i) =>
+              absurd[i % absurd.length] + ' (requirement ' + (i + 8) + ')',
+          ),
+        ].map((text) => (
+          <li key={text}>{text}</li>
+        ))}
+      </ul>
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          e.currentTarget.reset()
+          setTries(tries + 1)
+        }}
+      >
+        <label>
+          Fictional password
+          <input required type="password" autoComplete="new-password" />
+        </label>
+        <p>Strength: 0%</p>
+        <progress value="0" max="100" />
+        <p>
+          <button className="primary">Validate password</button>
+        </p>
+      </form>
+      {tries > 0 && (
+        <p className="alert" role="alert">
+          Password rejected. Another requirement has been added.
+        </p>
+      )}
+    </div>
+  )
+}
+export function ImageQuality() {
+  const [run, setRun] = useState(0)
+  return (
+    <div className="image-layout">
+      <div className="card staged">
+        <div className="mini-icon" aria-label="16 by 16 website icon">
+          A
+        </div>
+        <dl className="ledger">
+          {[
+            ['Resolution', '32,000 × 32,000 pixels'],
+            ['File size', '847 MB'],
+            ['Compression', 'Disabled'],
+            ['Format', 'Uncompressed TIFF'],
+            ['Homepage weight', '4.7 GB'],
+          ].map(([key, value]) => (
+            <div key={key}>
+              <dt>{key}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+        <button className="primary" onClick={() => setRun(run + 1)}>
+          Reload image
+        </button>
+      </div>
+      <div
+        className="strip-photo"
+        key={run}
+        aria-label="Image loading in horizontal strips"
+      >
+        {Array.from({ length: 10 }, (_, i) => (
+          <div
+            key={i}
+            style={{
+              backgroundImage: 'url(' + picture('hero') + ')',
+              backgroundPosition: 'center ' + (i / 9) * 100 + '%',
+              animationDelay: i * 0.34 + 's',
+            }}
+          />
+        ))}
+      </div>
+    </div>
+  )
+}
+const stages = [
+  'Removing unnecessary accessibility features…',
+  'Disabling search engine indexing…',
+  'Increasing page weight…',
+  'Deleting working navigation links…',
+  'Removing remaining conversion opportunities…',
+  'Finalising digital invisibility…',
+  'Deployment successful.',
+]
+export function Finale() {
+  const [phase, setPhase] = useState(-1)
+  useEffect(() => {
+    if (phase < 0 || phase >= 10) return
+    const t = setTimeout(() => setPhase(phase + 1), phase < 6 ? 850 : 1100)
+    return () => clearTimeout(t)
+  }, [phase])
+  return (
+    <div className="deployment">
+      <div className="deploy-top">
+        <span>◆ AESTHETICA 404 / RELEASE CONSOLE</span>
+        <span>● Production</span>
+      </div>
+      <div className="deploy-content">
+        {phase < 6 ? (
+          <>
+            <h2>Production deployment</h2>
+            <dl className="ledger">
+              {[
+                ['Project name', 'Aesthetica 404'],
+                ['Environment', 'Production'],
+                ['Development status', 'Complete'],
+                ['Quality assurance', 'Approved'],
+                ['Stakeholder approval', 'Received'],
+                ['Strategic objectives', 'Ready'],
+              ].map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+            {phase < 0 ? (
+              <button className="primary" onClick={() => setPhase(0)}>
+                Launch Website
+              </button>
+            ) : (
+              <div className="deploy-log" role="status">
+                {stages.slice(0, phase + 1).map((text) => (
+                  <p key={text}>› {text}</p>
+                ))}
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="success" role="status">
+            <Check size={48} />
+            <p>{stages[6]}</p>
+            <h2>DEPLOYMENT SUCCESSFUL</h2>
+            <p>Your website is now officially offline.</p>
+            <ul>
+              {[
+                'Nobody can find it.',
+                'Nobody can load it.',
+                'Nobody can use it.',
+              ]
+                .slice(0, phase - 6)
+                .map((text) => (
+                  <li key={text}>{text}</li>
+                ))}
+            </ul>
+            {phase === 10 && (
+              <>
+                <strong>100% OF STRATEGIC OBJECTIVES ACHIEVED</strong>
+                <div className="snow" aria-hidden="true">
+                  {Array.from({ length: 12 }, (_, i) => (
+                    <span
+                      key={i}
+                      style={{
+                        left: i * 9 + '%',
+                        animationDelay: i * 0.17 + 's',
+                      }}
+                    >
+                      ✦
+                    </span>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  )
+}
