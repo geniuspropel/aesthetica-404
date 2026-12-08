@@ -60,6 +60,7 @@ const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
 const allFeatures = Array.from({ length: 36 }, (_, i) => i + 1)
+const defaultDisabledFeatures = [7, 8]
 
 function App() {
   const [page, setPage] = useState(initialPage)
@@ -76,7 +77,9 @@ function App() {
   }>()
   const [notes, setNotes] = useState(false)
   const [query, setQuery] = useState('')
-  const [disabled, setDisabled] = useState<number[]>([])
+  const [disabled, setDisabled] = useState(() =>
+    defaultDisabledFeatures.filter((id) => id !== deepFeature),
+  )
   const [safe, setSafe] = useState(false)
   const [overlay, setOverlay] = useState(
     !initialPresentation && !initialPage
@@ -176,7 +179,7 @@ function App() {
     setSafe(false)
     setAuto(false)
     autoProgress.current = { feature: 0, index: 0 }
-    setDisabled([])
+    setDisabled(defaultDisabledFeatures)
     setSamples(0)
     setLanguage('en')
     setSelectedLanguage('')

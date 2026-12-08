@@ -36,7 +36,7 @@ Import this directory as a Vercel project, select the **Vite** framework preset 
 | `Esc` | Dismiss simulations immediately and return to the usable clinic homepage. |
 | Feature search | Search by number or name. Open a result for an isolated demo or switch its activation state. |
 | Presentation Mode | Isolate the current demonstration. Use `?feature=1` through `?feature=36` to bookmark individual demos. |
-| Visitor Mode | Combine the enabled gags into one patient journey. Use Reset entire website to restart entry. |
+| Visitor Mode | Combine the enabled gags into one patient journey. Intelligent Scroll Retention and Maximum Branding Consistency start off. Use Reset entire website to restore the defaults and restart entry. |
 | Presenter notes | Read the corporate justification, demonstration instructions, punchline and suggested next stop. |
 | Recording mode | Hide the toolbar. Open the shortcut and select Exit recording mode to restore the panel. |
 | Click indicators | Show a short gold ring where clicks land. |
