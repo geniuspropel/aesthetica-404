@@ -757,11 +757,7 @@ function App() {
         />
       )}
       {overlay > 0 && (
-        <div
-          className={
-            'overlay ' + (overlay === 1 ? 'entry-overlay' : '')
-          }
-        >
+        <div className="overlay">
           <section
             key={revision + '-' + overlay}
             role="dialog"

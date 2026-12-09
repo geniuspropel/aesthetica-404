@@ -554,11 +554,6 @@ footer label {
   top: 10px;
   right: 10px;
 }
-.entry-overlay {
-  background: #1017261a;
-  place-items: end end;
-  padding: 25px 30px;
-}
 .entry-dialog {
   width: min(100%, 370px);
   padding: 22px 24px;
@@ -1432,9 +1427,6 @@ footer label {
   footer {
     flex-wrap: wrap;
     padding: 25px 17px;
-  }
-  .entry-overlay {
-    padding: 13px;
   }
   .entry-dialog {
     max-width: 315px;
