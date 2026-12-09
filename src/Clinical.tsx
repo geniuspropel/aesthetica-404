@@ -199,15 +199,23 @@ const procedures = [
   'Rhinoplasty',
   'Cheek fillers',
 ]
+const rhinoplastyShapes = [
+  'M210 197L192 233H228Z', // Triangle
+  'M226 218a16 16 0 1 0-32 0 16 16 0 1 0 32 0Z', // Circle
+  'M210 194a11 24 0 1 0 0 48 11 24 0 1 0 0-48Z', // Oval
+  'M210 199V235', // Vertical line
+  'M210 194L225 217L210 240L195 217Z', // Diamond
+]
+
 export function Simulator() {
   const [effects, setEffects] = useState<number[]>([])
   const count = (n: number) => effects.filter((effect) => effect === n).length
   const lift = Math.min(48, count(2) * 22)
   const mouthY = 266 - lift * 0.65
-  const noseRefinement = Math.min(count(3), 3)
-  const noseLength = 32 - noseRefinement * 5
-  const noseHalfWidth = 12 - noseRefinement * 2
-  const noseTipY = 199 + noseLength
+  const rhinoplasties = count(3)
+  const nosePath = rhinoplasties
+    ? rhinoplastyShapes[(rhinoplasties - 1) % rhinoplastyShapes.length]
+    : 'M207 199L198 231Q210 240 222 231'
   return (
     <div className="simulator">
       <svg
@@ -261,7 +269,7 @@ export function Simulator() {
             opacity=".7"
           />
           <path
-            d={`M207 199L${210 - noseHalfWidth} ${noseTipY}Q210 ${noseTipY + 9 - noseRefinement * 2} ${210 + noseHalfWidth} ${noseTipY}`}
+            d={nosePath}
             fill="none"
             stroke="#985d55"
             strokeWidth="4"
