@@ -160,11 +160,13 @@ export function Header({
   go,
   menu,
   growth,
+  onExit,
 }: {
   lang: string
   go: (page: number) => void
   menu: () => void
   growth: number
+  onExit?: () => void
 }) {
   const w = words(lang)
   return (
@@ -211,6 +213,12 @@ export function Header({
           <button className="icon-button" aria-label="Open menu" onClick={menu}>
             <Menu size={23} strokeWidth={1.6} />
           </button>
+          {onExit && (
+            <button className="site-exit" onClick={onExit}>
+              <X size={14} />
+              Exist website
+            </button>
+          )}
         </div>
       </div>
     </header>
@@ -584,6 +592,7 @@ export function Footer({
           ['Newsletter', 28],
           ['Satisfaction survey', 31],
           ['Patient portal', 33],
+          ['Maximum keyword optimisation', 24],
         ].map(([text, id]) => (
           <button key={id} onClick={() => go(Number(id))}>
             {text}

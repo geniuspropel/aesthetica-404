@@ -278,6 +278,13 @@ button svg {
 .site-header nav button:hover {
   color: #927140;
 }
+.site-exit {
+  flex-shrink: 0;
+  gap: 4px;
+  padding: 6px 8px;
+  font-size: 11px;
+  white-space: nowrap;
+}
 .nav-book {
   white-space: nowrap;
 }
@@ -1498,5 +1505,23 @@ footer label {
   }
   .device-band button {
     flex-shrink: 0;
+  }
+}
+
+@media (max-width: 1400px) {
+  .header-inner:has(.site-exit) nav {
+    display: none;
+  }
+}
+@media (max-width: 440px) {
+  .header-actions:has(.site-exit) {
+    padding-top: 21px;
+  }
+  .site-exit {
+    position: absolute;
+    top: 3px;
+    right: 11px;
+    padding: 2px 6px;
+    font-size: 10px;
   }
 }

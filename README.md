@@ -72,7 +72,7 @@ Every row has a Playwright browser check. The integration suite separately cover
 | 19 | [Date-of-Birth Selector](http://localhost:3000/?feature=19) | Page backwards a month at a time. The calendar starts in December 2026. | Implemented and browser-tested |
 | 20 | [Advanced CAPTCHA](http://localhost:3000/?feature=20) | Select an image, then retry. Every selection fails. | Implemented and browser-tested |
 | 21 | [Appointment Availability](http://localhost:3000/?feature=21) | Select a date in December 2047. The next availability moves to January 2048. | Implemented and browser-tested |
-| 22 | [Advanced Exit-Intent Technology](http://localhost:3000/?feature=22) | Move to the top of the window or simulate exit. The clinic notes your lack of commitment. | Implemented and browser-tested |
+| 22 | [Advanced Exit-Intent Technology](http://localhost:3000/?feature=22) | Select “Exist website” in the top-right corner. The clinic notes your lack of commitment. | Implemented and browser-tested |
 | 23 | [Search Engine Invisibility](http://localhost:3000/?feature=23) | Run the simulated Google search. The clinic has no results. | Implemented and browser-tested |
 | 24 | [Maximum Keyword Optimisation](http://localhost:3000/?feature=24) | Run the density analysis. Almost every word is a keyword. | Implemented and browser-tested |
 | 25 | [Internal Website Search](http://localhost:3000/?feature=25) | Search for Botox, Contact, Pricing, Doctors or Aesthetica 404. Each search leads somewhere unhelpful. | Implemented and browser-tested |

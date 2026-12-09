@@ -340,11 +340,13 @@ inspect(
 )
 inspect(
   22,
-  'Exit intent fires both by pointer movement and by simulated exit',
+  'Exit intent opens only from the header button',
   async (page) => {
-    await btn(page, 'No, I want to look amazing.').click()
+    await expect(dialog(page)).toHaveCount(0)
     await page.mouse.move(200, 200)
     await page.mouse.move(200, 3)
+    await expect(dialog(page)).toHaveCount(0)
+    await btn(page, 'Exist website').click()
     await expect(dialog(page)).toContainText(
       'Are you sure you want to leave with your current face?',
     )
@@ -353,7 +355,7 @@ inspect(
       'Your lack of commitment has been noted.',
     )
     await btn(page, 'Dismiss').click()
-    await btn(page, 'Simulate exit').click()
+    await btn(page, 'Exist website').click()
     await expect(dialog(page)).toBeVisible()
   },
 )
@@ -604,7 +606,7 @@ test('Visitor journey reaches cookies, newsletter, booking and the consultation 
     page.getByRole('heading', { name: 'Consultation form' }),
   ).toBeVisible()
   await expect(btn(page, 'Auto-fill Demo Data')).toHaveCount(0)
-  await btn(page, 'Close booking').click()
+  await btn(page, 'Exist website').click()
   await expect(dialog(page)).toContainText('your current face?')
   await page.keyboard.press('Escape')
   await expect(dialog(page)).toHaveCount(0)

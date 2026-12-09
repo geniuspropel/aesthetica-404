@@ -55,7 +55,7 @@ const initialPage =
     : deepFeature || Number(params.get('page')) || (location.pathname !== '/' ? 36 : 0)
 const panelByURL = params.get('presenter') === 'true'
 const initialPresentation = Boolean(deepFeature) || panelByURL
-const overlays = [2, 3, 22, 27, 28]
+const overlays = [2, 3, 27, 28]
 const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
@@ -137,7 +137,6 @@ function App() {
   const autoProgress = useRef({ feature: 0, index: 0 })
   const [cursor, setCursor] = useState({ x: 90, y: 140 })
   const lastActivity = useRef(Date.now())
-  const exitArmed = useRef(true)
   const journeyNewsletter = useRef(false)
   const routeInert = Boolean(overlay || shutdown || menu)
   const enabled = useCallback(
@@ -161,7 +160,6 @@ function App() {
     setErrorCount(0)
     setOpening(0)
     setRevision((r) => r + 1)
-    exitArmed.current = true
   }, [])
   const go = useCallback(
     (target: number, forceOverlay = false) => {
@@ -365,25 +363,6 @@ function App() {
   }
 
   useEffect(() => {
-    if (
-      !enabled(22) ||
-      overlay ||
-      gate ||
-      panel ||
-      ![17, 18, 22].includes(page)
-    )
-      return
-    const onMove = (e: PointerEvent) => {
-      if (e.clientY > 100) exitArmed.current = true
-      if (e.clientY < 13 && exitArmed.current) {
-        exitArmed.current = false
-        setOverlay(22)
-      }
-    }
-    window.addEventListener('pointermove', onMove)
-    return () => window.removeEventListener('pointermove', onMove)
-  }, [enabled, overlay, gate, page, panel])
-  useEffect(() => {
     if (!clicks) return
     const mark = (e: PointerEvent) =>
       setClickMark({ x: e.clientX, y: e.clientY, key: performance.now() })
@@ -559,19 +538,12 @@ function App() {
       case 16:
         return <Simulator />
       case 17:
-        return (
-          <>
-            {enabled(17) ? (
-              <Chase onBook={openBooking} />
-            ) : (
-              <button className="primary" onClick={openBooking}>
-                Book Now
-              </button>
-            )}
-            {enabled(22) && (
-              <button onClick={() => setOverlay(22)}>Close booking</button>
-            )}
-          </>
+        return enabled(17) ? (
+          <Chase onBook={openBooking} />
+        ) : (
+          <button className="primary" onClick={openBooking}>
+            Book Now
+          </button>
         )
       case 18:
         return (
@@ -586,11 +558,6 @@ function App() {
                       {names[id]}
                     </button>
                   ))}
-                {enabled(22) && (
-                  <button type="button" onClick={() => setOverlay(22)}>
-                    Close booking
-                  </button>
-                )}
               </>
             }
           />
@@ -602,11 +569,7 @@ function App() {
       case 21:
         return <Calendar booking />
       case 22:
-        return (
-          <button className="primary" onClick={() => setOverlay(22)}>
-            Simulate exit
-          </button>
-        )
+        return <p>Select “Exist website” in the top-right corner to try it.</p>
       case 23:
         return <SEO />
       case 24:
@@ -718,7 +681,13 @@ function App() {
   return (
     <>
       <div inert={routeInert} className={mobile ? 'device-mobile' : ''}>
-        <Header lang={lang} go={go} menu={openMenu} growth={growth} />
+        <Header
+          lang={lang}
+          go={go}
+          menu={openMenu}
+          growth={growth}
+          onExit={enabled(22) ? () => setOverlay(22) : undefined}
+        />
         {showDevice && (
           <div className="device-band">
             <span>

@@ -74,7 +74,7 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
     click('.calendar-grid button:not(:disabled)'),
     wait(2700),
   ],
-  22: [click('.modal .controls button:last-child'), wait(2700)],
+  22: [click('.site-exit'), click('.modal .controls button:last-child'), wait(2700)],
   23: [primary, wait(2800)],
   24: [primary, wait(2500)],
   25: [
