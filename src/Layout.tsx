@@ -195,6 +195,7 @@ export function Header({
             </button>
           ))}
           <button onClick={() => go(12)}>Find my treatment</button>
+          <button onClick={() => go(16)}>Treatment Simulator</button>
         </nav>
         <div className="header-actions">
           <button
@@ -451,7 +452,7 @@ export function Navigation({
             ['Pricing', 13],
             ['Contact', 105],
             ['Patient testimonials', 15],
-            ['Treatment simulator', 16],
+            ['Treatment Simulator', 16],
             ['Find my treatment', 12],
             ['Website performance', 26],
             ['Production deployment', 106],
