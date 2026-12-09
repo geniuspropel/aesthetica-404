@@ -573,7 +573,7 @@ inspect(36, 'Return home repeats a simulated 404', async (page) => {
   ).toBeVisible()
   await capture(page, '404')
 })
-test('Visitor journey reaches cookies, newsletter, booking and the consultation form', async ({
+test('Visitor journey skips the newsletter and reaches the consultation form', async ({
   page,
 }) => {
   await page.clock.setFixedTime(new Date(2026, 11, 8, 10, 0, 0))
@@ -586,7 +586,6 @@ test('Visitor journey reaches cookies, newsletter, booking and the consultation 
   await expect(page.locator('.closed')).toHaveCount(0)
   await btn(page, 'Reject All').click()
   await btn(page, 'Confirm damage').click()
-  for (let i = 0; i < 4; i++) await btn(page, 'Close dialog').click()
   await expect(dialog(page)).toHaveCount(0)
   await capture(page, 'clinic')
   await btn(page, 'Book Consultation').first().click()
