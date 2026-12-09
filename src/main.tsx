@@ -60,7 +60,29 @@ const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
 const allFeatures = Array.from({ length: 36 }, (_, i) => i + 1)
-const defaultDisabledFeatures = [3, 7, 8]
+const featurePresenters: Partial<Record<number, string>> = {
+  1: 'Sergiu',
+  2: 'Sergiu',
+  4: 'Sergiu',
+  5: 'Levie',
+  11: 'Levie',
+  12: 'Levie',
+  13: 'Cindy',
+  15: 'Cindy',
+  16: 'Nenad',
+  17: 'Nenad',
+  18: 'Cindy',
+  22: 'Nenad',
+  24: 'Nenad',
+  25: 'Cindy',
+  26: 'Cindy',
+  27: 'Sergiu',
+  28: 'Sergiu',
+  29: 'Levie',
+  30: 'Levie',
+  33: 'Nenad',
+}
+const defaultDisabledFeatures = allFeatures.filter((id) => !featurePresenters[id])
 
 function App() {
   const [page, setPage] = useState(initialPage)
@@ -986,6 +1008,9 @@ function App() {
                     {name}
                     <ArrowRight size={13} />
                   </button>
+                  <span className="feature-presenter">
+                    {featurePresenters[id] ?? '—'}
+                  </span>
                   <button
                     className="feature-toggle"
                     aria-label={

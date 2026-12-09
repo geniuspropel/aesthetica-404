@@ -612,6 +612,14 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await page.goto('/?presenter=true')
   const panel = page.getByRole('complementary', { name: 'Presenter controls' })
   await expect(panel.locator('.feature-list li')).toHaveCount(36)
+  for (const presenter of ['Sergiu', 'Levie', 'Cindy', 'Nenad']) {
+    const assigned = panel.locator('.feature-list li').filter({
+      has: page.getByText(presenter, { exact: true }),
+    })
+    await expect(assigned).toHaveCount(5)
+    await expect(assigned.locator('.feature-toggle[aria-pressed=true]')).toHaveCount(5)
+  }
+  await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(16)
   await btn(page, 'Presenter notes').click()
   await expect(panel.getByText('Direct rehearsal link')).toBeVisible()
   await page.getByLabel('Feature search').fill('Typography')

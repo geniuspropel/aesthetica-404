@@ -1296,8 +1296,15 @@ footer label {
 .feature-list li.current button:first-child {
   background: #efe5d4;
 }
+.feature-presenter {
+  flex: 0 0 52px;
+  align-self: center;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+}
 .feature-toggle {
-  width: 49px;
+  flex: 0 0 49px;
 }
 .presenter-tab,
 .recording-stop {
