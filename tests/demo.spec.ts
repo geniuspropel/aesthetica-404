@@ -237,6 +237,8 @@ inspect(15, 'Every terrible testimonial retains five stars', async (page) => {
   ).toBeVisible()
 })
 inspect(16, 'Treatments accumulate and Facelift raises the cheeks', async (page) => {
+  const nose = page.locator('.simulator path[stroke="#985d55"]')
+  const initialNose = await nose.getAttribute('d')
   for (const treatment of [
     'Botox',
     'Lip fillers',
@@ -246,6 +248,10 @@ inspect(16, 'Treatments accumulate and Facelift raises the cheeks', async (page)
   ])
     await btn(page, treatment).click()
   await expect(page.getByRole('status')).toContainText('5 applied')
+  expect(initialNose).toMatch(/^M207 199/)
+  await expect(nose).not.toHaveAttribute('d', initialNose!)
+  await expect(nose).toHaveAttribute('d', /^M207 199/)
+  expect(await nose.getAttribute('transform')).toBeNull()
   await expect(page.locator('.simulator circle[fill="#c77676"]')).toHaveCount(2)
   await expect(page.locator('.simulator circle[fill="#c77676"]').first()).toHaveAttribute('cy', '215')
   await expect(btn(page, 'Undo')).toHaveCount(0)

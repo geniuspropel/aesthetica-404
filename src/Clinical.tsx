@@ -204,6 +204,10 @@ export function Simulator() {
   const count = (n: number) => effects.filter((effect) => effect === n).length
   const lift = Math.min(48, count(2) * 22)
   const mouthY = 266 - lift * 0.65
+  const noseRefinement = Math.min(count(3), 3)
+  const noseLength = 32 - noseRefinement * 5
+  const noseHalfWidth = 12 - noseRefinement * 2
+  const noseTipY = 199 + noseLength
   return (
     <div className="simulator">
       <svg
@@ -257,8 +261,7 @@ export function Simulator() {
             opacity=".7"
           />
           <path
-            d="M207 199l-9 32q11 9 24 0"
-            transform={'translate(' + count(3) * 15 + ' 0)'}
+            d={`M207 199L${210 - noseHalfWidth} ${noseTipY}Q210 ${noseTipY + 9 - noseRefinement * 2} ${210 + noseHalfWidth} ${noseTipY}`}
             fill="none"
             stroke="#985d55"
             strokeWidth="4"
