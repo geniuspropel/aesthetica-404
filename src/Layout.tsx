@@ -216,7 +216,7 @@ export function Header({
           {onExit && (
             <button className="site-exit" onClick={onExit}>
               <X size={14} />
-              Exist website
+              Exit website
             </button>
           )}
         </div>

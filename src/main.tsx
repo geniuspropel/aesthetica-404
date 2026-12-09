@@ -569,7 +569,7 @@ function App() {
       case 21:
         return <Calendar booking />
       case 22:
-        return <p>Select “Exist website” in the top-right corner to try it.</p>
+        return <p>Select “Exit website” in the top-right corner to try it.</p>
       case 23:
         return <SEO />
       case 24:

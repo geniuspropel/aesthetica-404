@@ -128,7 +128,7 @@ export const features = [
   [
     'Advanced Exit-Intent Technology',
     'Emotionally intelligent retention creates personal reflection.',
-    'Select “Exist website” in the top-right corner.',
+    'Select “Exit website” in the top-right corner.',
     'The clinic notes your lack of commitment.',
   ],
   [
