@@ -705,7 +705,7 @@ test('Presenter can skip onboarding and recover from a visitor lunch closure', a
   await btn(page, 'Fast').click()
   await btn(page, 'Continue').click()
   await expect(
-    page.getByRole('heading', { name: 'SORRY, THE WEBSITE IS CLOSED.' }),
+    page.getByRole('heading', { name: 'Sorry, website closed for lunch' }),
   ).toBeVisible()
   await expect(page.locator('.closed strong')).toContainText(
     /0[01]:[0-5][0-9]:[0-5][0-9]/,

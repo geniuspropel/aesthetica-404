@@ -108,7 +108,9 @@ export function Closed({ reopen }: { reopen: () => void }) {
   return (
     <div className="closed">
       <span className="eyebrow">Digital reception</span>
-      <h1>SORRY, THE WEBSITE IS CLOSED.</h1>
+      <h1>
+        Sorry, website closed for lunch <span aria-hidden="true">🍽️</span>
+      </h1>
       <p>
         Opening hours · 9 AM–5 PM
         <br />
