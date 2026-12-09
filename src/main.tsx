@@ -60,7 +60,7 @@ const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
 const allFeatures = Array.from({ length: 36 }, (_, i) => i + 1)
-const defaultDisabledFeatures = [7, 8]
+const defaultDisabledFeatures = [3, 7, 8]
 
 function App() {
   const [page, setPage] = useState(initialPage)
