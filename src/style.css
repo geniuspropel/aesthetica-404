@@ -1272,7 +1272,12 @@ footer label {
 .feature-search {
   margin-top: 8px;
 }
+.feature-group h3 {
+  margin: 16px 0 6px;
+  font: 700 13px/1.4 'Manrope Variable', sans-serif;
+}
 .feature-list {
+  margin: 0;
   padding: 0;
   list-style: none;
 }

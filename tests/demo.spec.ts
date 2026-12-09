@@ -618,6 +618,13 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await page.goto('/?presenter=true')
   const panel = page.getByRole('complementary', { name: 'Presenter controls' })
   await expect(panel.locator('.feature-list li')).toHaveCount(36)
+  await expect(panel.locator('.feature-group h3')).toHaveText([
+    'Sergiu’s features',
+    'Levie’s features',
+    'Nenad’s features',
+    'Cindy’s features',
+    'Off features',
+  ])
   for (const presenter of ['Sergiu', 'Levie', 'Cindy', 'Nenad']) {
     const assigned = panel.locator('.feature-list li').filter({
       has: page.getByText(presenter, { exact: true }),

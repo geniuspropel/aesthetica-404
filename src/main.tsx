@@ -83,6 +83,12 @@ const featurePresenters: Partial<Record<number, string>> = {
   33: 'Nenad',
 }
 const defaultDisabledFeatures = allFeatures.filter((id) => !featurePresenters[id])
+const presenterGroups = ['Sergiu', 'Levie', 'Nenad', 'Cindy', undefined].map(
+  (name) => ({
+    title: name ? name + '’s features' : 'Off features',
+    ids: allFeatures.filter((id) => featurePresenters[id] === name),
+  }),
+)
 
 function App() {
   const [page, setPage] = useState(initialPage)
@@ -990,41 +996,49 @@ function App() {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
-          <ol className="feature-list">
-            {features
-              .map(([name], i) => ({ name, id: i + 1 }))
+          {presenterGroups.map(({ title, ids }) => {
+            const matches = ids
+              .map((id) => ({ id, name: features[id - 1][0] }))
               .filter(({ id, name }) =>
                 (id + ' ' + name).toLowerCase().includes(query.toLowerCase()),
               )
-              .map(({ name, id }) => (
-                <li key={id} className={id === feature ? 'current' : ''}>
-                  <button
-                    onClick={() => {
-                      jump(id)
-                      setPanel(false)
-                    }}
-                  >
-                    <span>{String(id).padStart(2, '0')}</span>
-                    {name}
-                    <ArrowRight size={13} />
-                  </button>
-                  <span className="feature-presenter">
-                    {featurePresenters[id] ?? '—'}
-                  </span>
-                  <button
-                    className="feature-toggle"
-                    aria-label={
-                      (disabled.includes(id) ? 'Activate ' : 'Deactivate ') +
-                      name
-                    }
-                    aria-pressed={!disabled.includes(id)}
-                    onClick={() => changeFeature(id)}
-                  >
-                    {disabled.includes(id) ? 'Off' : 'On'}
-                  </button>
-                </li>
-              ))}
-          </ol>
+            if (!matches.length) return null
+            return (
+              <section className="feature-group" key={title}>
+                <h3>{title}</h3>
+                <ol className="feature-list">
+                  {matches.map(({ name, id }) => (
+                    <li key={id} className={id === feature ? 'current' : ''}>
+                      <button
+                        onClick={() => {
+                          jump(id)
+                          setPanel(false)
+                        }}
+                      >
+                        <span>{String(id).padStart(2, '0')}</span>
+                        {name}
+                        <ArrowRight size={13} />
+                      </button>
+                      <span className="feature-presenter">
+                        {featurePresenters[id] ?? '—'}
+                      </span>
+                      <button
+                        className="feature-toggle"
+                        aria-label={
+                          (disabled.includes(id) ? 'Activate ' : 'Deactivate ') +
+                          name
+                        }
+                        aria-pressed={!disabled.includes(id)}
+                        onClick={() => changeFeature(id)}
+                      >
+                        {disabled.includes(id) ? 'Off' : 'On'}
+                      </button>
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )
+          })}
         </aside>
       )}
       {recording && panel && (
