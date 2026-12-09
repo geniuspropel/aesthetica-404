@@ -96,34 +96,15 @@ export function Speed({ done }: { done: () => void }) {
     </>
   )
 }
-export function Closed({
-  lunch = true,
-  forced,
-  reopen,
-}: {
-  lunch?: boolean
-  forced: boolean
-  reopen: () => void
-}) {
-  const now = new Date()
-  const reopening = new Date(now)
-  if (lunch) reopening.setHours(14, 0, 0, 0)
-  else {
-    reopening.setHours(9, 0, 0, 0)
-    if (now >= reopening) reopening.setDate(reopening.getDate() + 1)
-  }
-  const [seconds, setSeconds] = useState(() =>
-    forced
-      ? 43 * 60
-      : Math.max(0, Math.ceil((reopening.getTime() - now.getTime()) / 1000)),
-  )
+export function Closed({ reopen }: { reopen: () => void }) {
+  const [seconds, setSeconds] = useState(43 * 60)
   useEffect(() => {
     const t = setInterval(() => setSeconds((s) => Math.max(0, s - 1)), 1000)
     return () => clearInterval(t)
   }, [])
   useEffect(() => {
-    if (!forced && !seconds) reopen()
-  }, [forced, seconds, reopen])
+    if (!seconds) reopen()
+  }, [seconds, reopen])
   return (
     <div className="closed">
       <span className="eyebrow">Digital reception</span>
@@ -133,14 +114,15 @@ export function Closed({
         <br />
         Lunch break · 12 PM–2 PM
       </p>
-      <p>
-        {lunch
-          ? 'Our website is currently enjoying its legally mandated lunch break.'
-          : 'Our website is outside its contracted opening hours.'}
-      </p>
+      <p>Our website is currently enjoying its legally mandated lunch break.</p>
       <strong>
-        Reopens in {new Date((seconds || 0) * 1000).toISOString().slice(11, 19)}
+        Reopens in {new Date(seconds * 1000).toISOString().slice(11, 19)}
       </strong>
+      <div className="closed-actions">
+        <button className="primary" onClick={reopen}>
+          Wake up the server admin
+        </button>
+      </div>
     </div>
   )
 }

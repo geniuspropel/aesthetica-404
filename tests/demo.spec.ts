@@ -573,7 +573,9 @@ test('Visitor journey reaches cookies, newsletter, booking and the consultation 
   await capture(page, 'entry')
   await entry(page)
   await expect(dialog(page)).toContainText('Starting up')
-  await expect(btn(page, 'Reject All')).toBeVisible({ timeout: 13_000 })
+  await expect(page.locator('.closed')).toContainText('lunch break', { timeout: 13_000 })
+  await btn(page, 'Wake up the server admin').click()
+  await expect(page.locator('.closed')).toHaveCount(0)
   await btn(page, 'Reject All').click()
   await btn(page, 'Confirm damage').click()
   for (let i = 0; i < 4; i++) await btn(page, 'Close dialog').click()
@@ -688,9 +690,12 @@ test('Presenter can skip onboarding and recover from a visitor lunch closure', a
   await page.goto('/')
   await expect(dialog(page)).toBeFocused()
   await page.keyboard.press('Control+Shift+p')
+  await btn(page, 'Activate Personalised Internet Speed').click()
   await btn(page, 'Skip entry confirmations').click()
   await expect(dialog(page)).toContainText('Starting up')
   await btn(page, 'Skip loading screen').click()
+  await btn(page, 'Fast').click()
+  await btn(page, 'Continue').click()
   await expect(
     page.getByRole('heading', { name: 'SORRY, THE WEBSITE IS CLOSED.' }),
   ).toBeVisible()

@@ -578,6 +578,9 @@ footer label {
 .closed strong {
   font-variant-numeric: tabular-nums;
 }
+.closed-actions {
+  margin-top: 20px;
+}
 .cookie-list {
   max-height: 250px;
   overflow: auto;

@@ -111,7 +111,6 @@ function App() {
   const lastActivity = useRef(Date.now())
   const exitArmed = useRef(true)
   const journeyNewsletter = useRef(false)
-  const closureLunch = useRef(true)
   const routeInert = Boolean(overlay || shutdown || menu)
   const enabled = useCallback(
     (id: number) =>
@@ -144,7 +143,6 @@ function App() {
       if (target === 1 && forceOverlay) setOverlay(1)
       else if (overlays.includes(target) && (forceOverlay || enabled(target)))
         setOverlay(target)
-      if (target === 4) closureLunch.current = true
       window.scrollTo(0, 0)
     },
     [enabled, resetLocal],
@@ -195,23 +193,34 @@ function App() {
     lastActivity.current = Date.now()
     window.scrollTo(0, 0)
   }
-  const afterEntry = useCallback(() => {
+  const enterWebsite = useCallback(() => {
     setGate(false)
     setOverlay(0)
     setPage(0)
     lastActivity.current = Date.now()
-    if (presentation) return
-    const hour = new Date().getHours()
-    if (enabled(4) && (hour < 9 || hour >= 17 || (hour >= 12 && hour < 14))) {
-      closureLunch.current = hour >= 12 && hour < 14
-      setPage(4)
-    } else if (enabled(27)) setOverlay(27)
+    if (!presentation && enabled(27)) setOverlay(27)
   }, [enabled, presentation])
+  const showOpeningHours = useCallback(() => {
+    if (!enabled(4)) {
+      enterWebsite()
+      return
+    }
+    setGate(false)
+    setOverlay(0)
+    setPage(4)
+  }, [enabled, enterWebsite])
+  const finishEntryLoading = useCallback(() => {
+    if (enabled(3)) setOverlay(3)
+    else showOpeningHours()
+  }, [enabled, showOpeningHours])
+  const finishEntryConsent = () => {
+    if (enabled(2)) setOverlay(2)
+    else finishEntryLoading()
+  }
   const loadingDone = useCallback(() => {
-    if (gate && enabled(3)) setOverlay(3)
-    else if (gate) afterEntry()
+    if (gate) finishEntryLoading()
     else setOverlay(0)
-  }, [afterEntry, enabled, gate])
+  }, [finishEntryLoading, gate])
   const resetDemo = useCallback(() => jump(feature), [jump, feature])
   const togglePanel = useCallback(() => {
     setPresenter(true)
@@ -432,8 +441,10 @@ function App() {
       setCountdown(false)
       setShutdown(false)
     }
-    if (overlay === id) setOverlay(0)
-    if (id === 1 || id === 2 || id === 3) setGate(false)
+    if (overlay === id) {
+      setOverlay(0)
+      if (id === 1 || id === 2 || id === 3) setGate(false)
+    }
   }
 
   useEffect(() => {
@@ -488,13 +499,7 @@ function App() {
       return <TreatmentPage index={page - 101} go={go} />
     switch (page) {
       case 4:
-        return (
-          <Closed
-            lunch={closureLunch.current}
-            forced={presentation}
-            reopen={afterEntry}
-          />
-        )
+        return <Closed reopen={enterWebsite} />
       case 5:
       case 6:
         return (
@@ -776,20 +781,12 @@ function App() {
               </button>
             )}
             {overlay === 1 && (
-              <Consent
-                done={() =>
-                  gate
-                    ? enabled(2)
-                      ? setOverlay(2)
-                      : enabled(3)
-                        ? setOverlay(3)
-                        : afterEntry()
-                    : setOverlay(0)
-                }
-              />
+              <Consent done={gate ? finishEntryConsent : closeOverlay} />
             )}
             {overlay === 2 && <Loading done={loadingDone} />}
-            {overlay === 3 && <Speed done={gate ? afterEntry : closeOverlay} />}
+            {overlay === 3 && (
+              <Speed done={gate ? showOpeningHours : closeOverlay} />
+            )}
             {overlay === 22 && <ExitPrompt close={closeOverlay} />}
             {overlay === 27 && <Cookies close={closeOverlay} />}
             {overlay === 28 && <Newsletter close={closeOverlay} />}
@@ -877,15 +874,13 @@ function App() {
             <button onClick={fullReset}>Reset entire website</button>
             <button
               onClick={() => {
-                if (gate) {
-                  if (enabled(2)) setOverlay(2)
-                  else afterEntry()
-                } else setOverlay(2)
+                if (gate) finishEntryConsent()
+                else setOverlay(2)
               }}
             >
               Skip entry confirmations
             </button>
-            <button onClick={afterEntry}>Skip loading screen</button>
+            <button onClick={gate ? finishEntryLoading : enterWebsite}>Skip loading screen</button>
             <button
               onClick={() => {
                 jump(26)

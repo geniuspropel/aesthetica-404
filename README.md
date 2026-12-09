@@ -11,7 +11,7 @@ npm ci
 npm run dev -- --host 0.0.0.0 --port 3000
 ```
 
-Open http://localhost:3000. The root starts the visitor journey. It uses the browser’s local clock for opening hours, so the closure screen may appear after onboarding. Try http://localhost:3000/?presenter=true for rehearsal, or http://localhost:3000/?feature=17 to open an isolated feature. The simulated deployment console is available at http://localhost:3000/?page=106.
+Open http://localhost:3000. The homepage starts with consent, followed by Revolutionary Loading, the optional speed selection, and the simulated lunch closure. Select **Wake up the server admin** to continue. Try http://localhost:3000/?presenter=true for rehearsal, or http://localhost:3000/?feature=17 to open an isolated feature. The simulated deployment console is available at http://localhost:3000/?page=106.
 
 ```sh
 npm run build
