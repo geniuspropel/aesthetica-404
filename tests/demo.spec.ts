@@ -33,9 +33,13 @@ inspect(
   'Consent counter changes and every confirmation is separate',
   async (page) => {
     await expect(dialog(page)).toContainText('Step 1 of 8')
+    await expect(page.locator('main h1')).toContainText('Beauty Beyond')
     for (const [, label] of consent.slice(0, 4)) await btn(page, label).click()
     await expect(dialog(page)).toContainText('Step 5 of 12')
     for (const [, label] of consent.slice(4)) await btn(page, label).click()
+    await expect(dialog(page)).toHaveCount(0)
+    await page.goto('/?page=1')
+    await expect(page.getByRole('heading', { name: '404 — Page not found.' })).toBeVisible()
     await expect(dialog(page)).toHaveCount(0)
   },
 )

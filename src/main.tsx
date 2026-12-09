@@ -50,12 +50,12 @@ const deepFeature =
     ? parsedFeature
     : 0
 const initialPage =
-  deepFeature ||
-  Number(params.get('page')) ||
-  (location.pathname !== '/' ? 36 : 0)
+  deepFeature === 1
+    ? 0
+    : deepFeature || Number(params.get('page')) || (location.pathname !== '/' ? 36 : 0)
 const panelByURL = params.get('presenter') === 'true'
 const initialPresentation = Boolean(deepFeature) || panelByURL
-const overlays = [1, 2, 3, 22, 27, 28]
+const overlays = [2, 3, 22, 27, 28]
 const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
@@ -82,7 +82,7 @@ function App() {
   )
   const [safe, setSafe] = useState(false)
   const [overlay, setOverlay] = useState(
-    !initialPresentation && !initialPage
+    (initialPage === 0 && !initialPresentation) || deepFeature === 1
       ? 1
       : overlays.includes(deepFeature)
         ? deepFeature
@@ -140,8 +140,9 @@ function App() {
     (target: number, forceOverlay = false) => {
       resetLocal()
       setGate(false)
-      setPage(target)
-      if (overlays.includes(target) && (forceOverlay || enabled(target)))
+      setPage(target === 1 && forceOverlay ? 0 : target)
+      if (target === 1 && forceOverlay) setOverlay(1)
+      else if (overlays.includes(target) && (forceOverlay || enabled(target)))
         setOverlay(target)
       if (target === 4) closureLunch.current = true
       window.scrollTo(0, 0)
@@ -269,7 +270,7 @@ function App() {
   }, [go, jump])
   useEffect(() => {
     const url = new URL(location.href)
-    if (presentation && page === feature) {
+    if (presentation && (page === feature || (page === 0 && overlay === 1))) {
       url.searchParams.set('feature', String(feature))
       url.searchParams.delete('page')
     } else {
@@ -278,7 +279,7 @@ function App() {
       else url.searchParams.delete('page')
     }
     if (url.href !== location.href) history.replaceState(null, '', url)
-  }, [page, feature, presentation])
+  }, [page, feature, presentation, overlay])
 
   useEffect(() => {
     if (
@@ -678,7 +679,7 @@ function App() {
   const home = [0, 7, 8].includes(page) || gate
   const inactive = page >= 1 && page <= 36 && !enabled(page) && page !== 17
   const visiblePage =
-    (!names[page] && (page < 0 || page > 36)) || !Number.isInteger(page)
+    page === 1 || (!names[page] && (page < 0 || page > 36)) || !Number.isInteger(page)
       ? 36
       : page
   return (
@@ -758,7 +759,7 @@ function App() {
       {overlay > 0 && (
         <div
           className={
-            'overlay ' + (overlay === 1 && gate ? 'entry-overlay' : '')
+            'overlay ' + (overlay === 1 ? 'entry-overlay' : '')
           }
         >
           <section
@@ -767,7 +768,7 @@ function App() {
             tabIndex={-1}
             aria-modal="true"
             aria-label={features[overlay - 1]?.[0]}
-            className={'modal ' + (overlay === 1 && gate ? 'entry-dialog' : '')}
+            className={'modal ' + (overlay === 1 ? 'entry-dialog' : '')}
           >
             {!gate && overlay !== 28 && (
               <button
