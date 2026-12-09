@@ -43,6 +43,14 @@ inspect(
     await expect(dialog(page)).toHaveCount(0)
   },
 )
+test('Closing the homepage consent lightbox continues to loading', async ({
+  page,
+}) => {
+  await page.goto('/')
+  await btn(page, 'Close dialog').click()
+  await expect(dialog(page)).toContainText('Starting up')
+})
+
 inspect(2, 'Loading goes backwards, overshoots and completes', async (page) => {
   for (const value of [
     '35%',

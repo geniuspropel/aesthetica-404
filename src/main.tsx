@@ -771,11 +771,11 @@ function App() {
             aria-label={features[overlay - 1]?.[0]}
             className={'modal ' + (overlay === 1 ? 'entry-dialog' : '')}
           >
-            {!gate && overlay !== 28 && (
+            {(overlay === 1 || (!gate && overlay !== 28)) && (
               <button
                 className="modal-close icon-button"
                 aria-label="Close dialog"
-                onClick={closeOverlay}
+                onClick={gate ? finishEntryConsent : closeOverlay}
               >
                 <X size={18} />
               </button>

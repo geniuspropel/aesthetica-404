@@ -559,6 +559,9 @@ footer label {
   padding: 22px 24px;
   border-top: 3px solid #ac8c57;
 }
+.entry-dialog .eyebrow {
+  margin-right: 24px;
+}
 .entry-dialog h2 {
   font-size: 31px;
   margin: 9px 0 15px;
