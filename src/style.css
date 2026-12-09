@@ -495,7 +495,7 @@ footer label {
   margin: auto;
   padding: 43px clamp(22px, 7vw, 135px) 75px;
 }
-.inner-page h1 {
+.inner-page > h1 {
   margin: 18px 0 27px;
   font-size: clamp(46px, 5.35vw, 85px);
 }
@@ -570,13 +570,16 @@ footer label {
   padding: 10px 14px;
 }
 .closed {
+  margin-top: 20px;
   text-align: center;
   background: #ebe0cb;
   padding: 45px 20px;
   border: 1px solid #ceb58a;
 }
-.closed h2 {
+.closed h1 {
   margin: 14px 0;
+  font-size: clamp(32px, 4vw, 62px);
+  letter-spacing: -0.035em;
 }
 .closed strong {
   font-variant-numeric: tabular-nums;

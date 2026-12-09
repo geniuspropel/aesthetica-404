@@ -721,7 +721,11 @@ function App() {
               }
             />
           ) : (
-            <PageFrame page={page} home={() => go(0)}>
+            <PageFrame
+              page={page}
+              home={() => go(0)}
+              showHeading={page !== 4 || inactive}
+            >
               {inactive ? (
                 <div className="card staged">
                   <p>Demonstration deactivated.</p>

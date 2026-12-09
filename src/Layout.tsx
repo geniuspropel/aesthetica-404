@@ -621,10 +621,12 @@ export function PageFrame({
   page,
   children,
   home,
+  showHeading = true,
 }: {
   page: number
   children: React.ReactNode
   home: () => void
+  showHeading?: boolean
 }) {
   return (
     <section className="inner-page">
@@ -633,7 +635,7 @@ export function PageFrame({
         <ChevronRight size={13} />
         {names[page] || features[page - 1]?.[0]}
       </div>
-      <h1>{names[page] || features[page - 1]?.[0]}</h1>
+      {showHeading && <h1>{names[page] || features[page - 1]?.[0]}</h1>}
       {children}
     </section>
   )
