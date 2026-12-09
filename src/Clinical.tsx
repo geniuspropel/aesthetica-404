@@ -202,6 +202,8 @@ const procedures = [
 export function Simulator() {
   const [effects, setEffects] = useState<number[]>([])
   const count = (n: number) => effects.filter((effect) => effect === n).length
+  const lift = Math.min(48, count(2) * 22)
+  const mouthY = 266 - lift * 0.65
   return (
     <div className="simulator">
       <svg
@@ -210,29 +212,23 @@ export function Simulator() {
         aria-label="Interactive illustrated fictional face"
       >
         <rect width="420" height="420" rx="8" fill="#eee4d5" />
-        <g
-          style={{
-            transformOrigin: '210px 210px',
-            transform: 'rotate(' + count(2) * 90 + 'deg)',
-            transition: 'transform .55s',
-          }}
-        >
+        <g>
           <path
-            d="M115 399Q119 351 177 342L185 293H235L244 342Q301 352 305 399Z"
+            d={`M115 399Q119 351 177 342L185 ${293 - lift}H235L244 342Q301 352 305 399Z`}
             fill="#b6816d"
           />
           <ellipse
             cx="210"
-            cy={197 - count(0) * 9}
+            cy={197 - count(0) * 9 - lift / 2}
             rx="91"
-            ry={119 + count(0) * 12}
+            ry={119 + count(0) * 12 - lift / 2}
             fill="#4d3734"
           />
           <ellipse
             cx="210"
-            cy={212 - count(0) * 8}
+            cy={212 - count(0) * 8 - lift / 2}
             rx="78"
-            ry={103 + count(0) * 8}
+            ry={103 + count(0) * 8 - lift / 2}
             fill="#dba48b"
           />
           <path
@@ -248,14 +244,14 @@ export function Simulator() {
           <circle cx="249" cy="197" r="5" fill="#41423c" />
           <circle
             cx="155"
-            cy="237"
+            cy={237 - lift}
             r={13 + count(4) * 8}
             fill="#c77676"
             opacity=".7"
           />
           <circle
             cx="265"
-            cy="237"
+            cy={237 - lift}
             r={13 + count(4) * 8}
             fill="#c77676"
             opacity=".7"
@@ -270,13 +266,13 @@ export function Simulator() {
           />
           <ellipse
             cx="210"
-            cy="266"
+            cy={mouthY}
             rx={21 + count(1) * 8}
             ry={8 + count(1) * 6}
             fill="#a45261"
           />
           <path
-            d="M192 266q18 6 36 0"
+            d={`M192 ${mouthY}q18 6 36 0`}
             fill="none"
             stroke="#723743"
             strokeWidth="2"
@@ -287,15 +283,10 @@ export function Simulator() {
         <h2>Design your transformation</h2>
         <p>Apply as many treatments as you like. Effects accumulate.</p>
         <div className="controls wrap">
-          {[...procedures, 'Undo'].map((name, i) => (
+          {procedures.map((name, i) => (
             <button
               key={name}
-              onClick={() =>
-                setEffects([
-                  ...effects,
-                  i === 5 ? (effects.length * 3 + 2) % 5 : i,
-                ])
-              }
+              onClick={() => setEffects((applied) => [...applied, i])}
             >
               {name}
             </button>

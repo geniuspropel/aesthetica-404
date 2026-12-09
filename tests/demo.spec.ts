@@ -236,17 +236,19 @@ inspect(15, 'Every terrible testimonial retains five stars', async (page) => {
     page.getByText('100% patient satisfaction', { exact: true }),
   ).toBeVisible()
 })
-inspect(16, 'Treatments accumulate and Undo applies a sixth', async (page) => {
+inspect(16, 'Treatments accumulate and Facelift raises the cheeks', async (page) => {
   for (const treatment of [
     'Botox',
     'Lip fillers',
     'Facelift',
     'Rhinoplasty',
     'Cheek fillers',
-    'Undo',
   ])
     await btn(page, treatment).click()
-  await expect(page.getByRole('status')).toContainText('6 applied')
+  await expect(page.getByRole('status')).toContainText('5 applied')
+  await expect(page.locator('.simulator circle[fill="#c77676"]')).toHaveCount(2)
+  await expect(page.locator('.simulator circle[fill="#c77676"]').first()).toHaveAttribute('cy', '215')
+  await expect(btn(page, 'Undo')).toHaveCount(0)
   await capture(page, 'simulator')
 })
 inspect(17, 'Booking button flees the pointer five times', async (page) => {

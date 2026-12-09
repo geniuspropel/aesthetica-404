@@ -46,7 +46,7 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
   14: [wait(2800), scroll, wait(2300)],
   15: [next, next, next, next, wait(1800)],
   16: [
-    ...Array.from({ length: 6 }, (_, i) =>
+    ...Array.from({ length: 5 }, (_, i) =>
       click('.simulator .controls button:nth-child(' + (i + 1) + ')'),
     ),
     wait(1700),

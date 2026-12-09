@@ -92,8 +92,8 @@ export const features = [
   [
     'Interactive Treatment Simulator',
     'What you see is what you get.',
-    'Apply several treatments, then Undo.',
-    'Undo applies another treatment.',
+    'Apply several treatments and watch the facelift pull the cheeks and jaw upward.',
+    'The changes build into an exaggerated transformation.',
   ],
   [
     'Intelligent Booking Button',

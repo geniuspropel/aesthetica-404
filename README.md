@@ -66,7 +66,7 @@ Every row has a Playwright browser check. The integration suite separately cover
 | 13 | [Transparent Pricing](http://localhost:3000/?feature=13) | Open the price breakdown and expand the disclaimer. £1 becomes £510. | Implemented and browser-tested |
 | 14 | [Meet Our Doctors](http://localhost:3000/?feature=14) | Compare the six profiles. The portraits all show the same doctor. | Implemented and browser-tested |
 | 15 | [Patient Testimonials](http://localhost:3000/?feature=15) | Cycle through reviews. Every complaint is five stars. | Implemented and browser-tested |
-| 16 | [Interactive Treatment Simulator](http://localhost:3000/?feature=16) | Apply several treatments, then Undo. Undo applies another treatment. | Implemented and browser-tested |
+| 16 | [Interactive Treatment Simulator](http://localhost:3000/?feature=16) | Apply several treatments and watch the facelift pull the cheeks and jaw upward. The changes build into an exaggerated transformation. | Implemented and browser-tested |
 | 17 | [Intelligent Booking Button](http://localhost:3000/?feature=17) | Approach the button five times. The button finally gives in. | Implemented and browser-tested |
 | 18 | [Comprehensive Consultation Form](http://localhost:3000/?feature=18) | Use presenter Auto-fill Demo Data, then submit. A validation error clears all 84 fields. | Implemented and browser-tested |
 | 19 | [Date-of-Birth Selector](http://localhost:3000/?feature=19) | Page backwards a month at a time. The calendar starts in December 2026. | Implemented and browser-tested |
