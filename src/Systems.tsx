@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Check, Shield, Wifi, X } from 'lucide-react'
 import { consent } from './catalog'
 import { picture } from './Clinical'
@@ -277,6 +277,13 @@ const replies = [
 export function Chat() {
   const [input, setInput] = useState('')
   const [messages, setMessages] = useState<[string, string][]>([])
+  const chatLog = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const log = chatLog.current
+    if (log) log.scrollTop = log.scrollHeight
+  }, [messages])
+
   const send = (question: string) => {
     if (!question.trim()) return
     setMessages([
@@ -297,7 +304,7 @@ export function Chat() {
   return (
     <div className="card staged chat">
       <p>100% of unresolved customer enquiries successfully automated.</p>
-      <div className="chat-log" aria-live="polite">
+      <div ref={chatLog} className="chat-log" aria-live="polite">
         <p>
           Hello! I’m your advanced AI assistant. How can I complicate your
           experience today?

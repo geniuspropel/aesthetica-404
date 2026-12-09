@@ -488,6 +488,12 @@ inspect(
     await expect(page.locator('.chat-log')).toContainText(
       'Have you tried closing the website and opening it again?',
     )
+    const scroll = await page.locator('.chat-log').evaluate((log) => ({
+      top: log.scrollTop,
+      remaining: log.scrollHeight - log.clientHeight - log.scrollTop,
+    }))
+    expect(scroll.top).toBeGreaterThan(0)
+    expect(Math.abs(scroll.remaining)).toBeLessThanOrEqual(1)
   },
 )
 inspect(
