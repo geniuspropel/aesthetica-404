@@ -194,6 +194,7 @@ export function Header({
               {w[i + 4]}
             </button>
           ))}
+          <button onClick={() => go(12)}>Find my treatment</button>
         </nav>
         <div className="header-actions">
           <button
@@ -382,7 +383,7 @@ const links = [
   ['Keyword Optimisation', 24],
   ['Image Optimisation', 34],
   ['Treatment Simulator', 16],
-  ['AI Recommendations', 12],
+  ['Find my treatment', 12],
   ['Patient Portal', 33],
 ] as [string, number][]
 export function Navigation({
@@ -451,7 +452,7 @@ export function Navigation({
             ['Contact', 105],
             ['Patient testimonials', 15],
             ['Treatment simulator', 16],
-            ['Treatment recommendations', 12],
+            ['Find my treatment', 12],
             ['Website performance', 26],
             ['Production deployment', 106],
           ].map(([label, id]) => (
