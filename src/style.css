@@ -834,9 +834,26 @@ footer label {
   gap: 24px;
   align-items: center;
 }
-.simulator svg {
+.simulator > svg {
   width: 100%;
   max-height: 500px;
+}
+.simulator-history {
+  width: fit-content;
+  margin: 12px 0 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.simulator-history button {
+  gap: 6px;
+  padding: 6px 10px;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+}
+.simulator-history button:not(:disabled):hover {
+  background: var(--cream);
+  color: var(--navy);
 }
 .chase-wrap {
   max-width: 960px;

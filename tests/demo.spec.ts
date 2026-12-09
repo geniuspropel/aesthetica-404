@@ -239,6 +239,10 @@ inspect(15, 'Every terrible testimonial retains five stars', async (page) => {
 inspect(16, 'Treatments accumulate and Facelift raises the cheeks', async (page) => {
   const nose = page.locator('.simulator path[stroke="#985d55"]')
   const initialNose = await nose.getAttribute('d')
+  const illustration = page.locator('.simulator > svg')
+  const initialFace = await illustration.innerHTML()
+  await expect(btn(page, 'Undo')).toBeDisabled()
+  await expect(btn(page, 'Reset')).toBeDisabled()
   for (const treatment of [
     'Botox',
     'Lip fillers',
@@ -254,8 +258,15 @@ inspect(16, 'Treatments accumulate and Facelift raises the cheeks', async (page)
   expect(await nose.getAttribute('transform')).toBeNull()
   await expect(page.locator('.simulator circle[fill="#c77676"]')).toHaveCount(2)
   await expect(page.locator('.simulator circle[fill="#c77676"]').first()).toHaveAttribute('cy', '215')
-  await expect(btn(page, 'Undo')).toHaveCount(0)
   await capture(page, 'simulator')
+  await btn(page, 'Undo').click()
+  await expect(page.getByRole('status')).toContainText('Rhinoplasty · 4 applied')
+  await expect(page.locator('.simulator circle[fill="#c77676"]').first()).toHaveAttribute('r', '13')
+  await btn(page, 'Reset').click()
+  await expect(page.getByRole('status')).toHaveText('No treatments applied yet.')
+  expect(await illustration.innerHTML()).toBe(initialFace)
+  await expect(btn(page, 'Undo')).toBeDisabled()
+  await expect(btn(page, 'Reset')).toBeDisabled()
 })
 inspect(17, 'Booking button flees the pointer five times', async (page) => {
   const book = btn(page, 'Book Now')

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Sparkles, Star } from 'lucide-react'
+import { ArrowLeft, ArrowRight, RotateCcw, Sparkles, Star, Undo2 } from 'lucide-react'
 
 export const picture = (name: string) => '/images/' + name + '.webp'
 
@@ -294,6 +294,24 @@ export function Simulator() {
               {name}
             </button>
           ))}
+        </div>
+        <div className="controls wrap simulator-history">
+          <button
+            type="button"
+            disabled={!effects.length}
+            onClick={() => setEffects((applied) => applied.slice(0, -1))}
+          >
+            <Undo2 size={16} aria-hidden="true" />
+            Undo
+          </button>
+          <button
+            type="button"
+            disabled={!effects.length}
+            onClick={() => setEffects([])}
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+            Reset
+          </button>
         </div>
         <p role="status">
           {effects.length
