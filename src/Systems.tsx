@@ -370,6 +370,15 @@ const surveyQuestions = [
       'My enemies, with a glowing endorsement',
     ],
   },
+  {
+    name: 'lunch',
+    question: 'How did you handle the website’s lunch break?',
+    answers: [
+      'I woke up the server admin. Sorry about your sandwich.',
+      'I took a lunch break too. It felt rude to browse alone.',
+      'I booked the countdown for a follow-up consultation.',
+    ],
+  },
 ]
 
 export function Survey({

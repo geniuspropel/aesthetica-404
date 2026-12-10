@@ -113,6 +113,7 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
     click('input[name="loading"]'),
     click('input[name="booking"]'),
     click('input[name="recommendation"]'),
+    click('input[name="lunch"]'),
     primary,
     wait(2200),
   ],

@@ -182,7 +182,7 @@ export const features = [
   [
     'Customer Satisfaction Survey',
     'Our research confirms 100% satisfaction.',
-    'Answer all three questions and submit.',
+    'Answer all four questions and submit.',
     'All responses count as praise.',
   ],
   [
