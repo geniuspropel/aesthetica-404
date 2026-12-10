@@ -61,35 +61,23 @@ const pathOrder = [
   0, 101, 102, 103, 104, 11, 14, 15, 13, 12, 16, 17, 18, 105, 26, 35,
 ]
 const allFeatures = Array.from({ length: 36 }, (_, i) => i + 1)
-const featurePresenters: Partial<Record<number, string>> = {
-  1: 'Sergiu',
-  2: 'Sergiu',
-  4: 'Sergiu',
-  5: 'Levie',
-  11: 'Levie',
-  12: 'Levie',
-  13: 'Cindy',
-  15: 'Cindy',
-  16: 'Nenad',
-  17: 'Nenad',
-  18: 'Cindy',
-  22: 'Nenad',
-  24: 'Nenad',
-  25: 'Cindy',
-  26: 'Cindy',
-  27: 'Sergiu',
-  28: 'Sergiu',
-  29: 'Levie',
-  30: 'Levie',
-  33: 'Nenad',
-}
-const defaultDisabledFeatures = allFeatures.filter((id) => !featurePresenters[id])
-const presenterGroups = ['Sergiu', 'Levie', 'Nenad', 'Cindy', undefined].map(
-  (name) => ({
-    title: name ? name + '’s features' : 'Off features',
-    ids: allFeatures.filter((id) => featurePresenters[id] === name),
-  }),
+const presenterAssignments = [
+  ['Sergiu', [1, 2, 4, 27, 28]],
+  ['Levie', [5, 11, 12, 29, 30]],
+  ['Nenad', [16, 17, 18, 22, 24, 33]],
+  ['Cindy', [13, 15, 25, 26, 20]],
+] as const
+const featurePresenters: Partial<Record<number, string>> = Object.fromEntries(
+  presenterAssignments.flatMap(([name, ids]) => ids.map((id) => [id, name])),
 )
+const defaultDisabledFeatures = allFeatures.filter((id) => !featurePresenters[id])
+const presenterGroups = [
+  ...presenterAssignments.map(([name, ids]) => ({
+    title: name + '’s features',
+    ids,
+  })),
+  { title: 'Off features', ids: defaultDisabledFeatures },
+]
 
 function App() {
   const [page, setPage] = useState(initialPage)

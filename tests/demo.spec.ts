@@ -667,14 +667,23 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
     'Cindy’s features',
     'Off features',
   ])
-  for (const presenter of ['Sergiu', 'Levie', 'Cindy', 'Nenad']) {
+  for (const [presenter, count] of Object.entries({ Sergiu: 5, Levie: 5, Nenad: 6, Cindy: 5 })) {
     const assigned = panel.locator('.feature-list li').filter({
       has: page.getByText(presenter, { exact: true }),
     })
-    await expect(assigned).toHaveCount(5)
-    await expect(assigned.locator('.feature-toggle[aria-pressed=true]')).toHaveCount(5)
+    await expect(assigned).toHaveCount(count)
+    await expect(assigned.locator('.feature-toggle[aria-pressed=true]')).toHaveCount(count)
   }
-  await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(16)
+  await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(15)
+  for (const [presenter, order] of [
+    ['Nenad', ['16', '17', '18', '22', '24', '33']],
+    ['Cindy', ['13', '15', '25', '26', '20']],
+  ] as const) {
+    const group = panel.locator('.feature-group').filter({
+      has: page.getByRole('heading', { name: presenter + '’s features' }),
+    })
+    await expect(group.locator('.feature-row > button:first-child > span')).toHaveText([...order])
+  }
   await btn(page, 'Presenter notes').click()
   await expect(panel.getByText('Direct rehearsal link')).toBeVisible()
   await page.getByLabel('Feature search').fill('Typography')
