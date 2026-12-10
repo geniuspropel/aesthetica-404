@@ -65,7 +65,7 @@ const presenterAssignments = [
   ['Sergiu', [1, 2, 4, 27, 28]],
   ['Levie', [5, 11, 12, 29, 30]],
   ['Nenad', [16, 17, 18, 22, 24, 33]],
-  ['Cindy', [13, 15, 25, 26, 20]],
+  ['Cindy', [13, 15, 20, 25, 26]],
 ] as const
 const featurePresenters: Partial<Record<number, string>> = Object.fromEntries(
   presenterAssignments.flatMap(([name, ids]) => ids.map((id) => [id, name])),

@@ -679,7 +679,7 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(15)
   for (const [presenter, order] of [
     ['Nenad', ['16', '17', '18', '22', '24', '33']],
-    ['Cindy', ['13', '15', '25', '26', '20']],
+    ['Cindy', ['13', '15', '20', '25', '26']],
   ] as const) {
     const group = panel.locator('.feature-group').filter({
       has: page.getByRole('heading', { name: presenter + '’s features' }),
