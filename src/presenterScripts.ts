@@ -168,9 +168,11 @@ export const presenterScripts: Readonly<Record<number, readonly string[]>> = {
     'If you can’t decide, hit “Surprise me.” Now different parts of the site speak different languages. You can practise three languages without leaving the homepage.',
   ],
   31: [
-    'We asked visitors about the things that really matter. The extra 3% of loading, the booking button, who they’d recommend us to, and what they did when the website went to lunch.',
-    '[Answer all four questions. Try recommending the site to your enemies, then submit.]',
-    'The results are in. Even the people who recommended us to their enemies counted as satisfied.',
+    'Now that the website speaks several languages at once, let’s see what visitors thought of the experience. We asked about the extra 3% of loading, the runaway booking button, and the website’s lunch break.',
+    '[Answer all four questions. Choose “My enemies, with a glowing endorsement” for the recommendation and “I woke up the server admin” for the lunch break.]',
+    'I had to wake up the server admin in the middle of lunch. And yes, I’d recommend us to my enemies. Let’s see how that scores.',
+    '[Submit and pause on 100% customer satisfaction.]',
+    'One hundred percent. We do count enemy referrals as positive word of mouth.',
   ],
   32: [
     'To save energy, the site turns itself off after 30 seconds of inactivity.',

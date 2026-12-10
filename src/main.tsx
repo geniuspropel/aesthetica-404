@@ -64,7 +64,7 @@ const pathOrder = [
 const allFeatures = Array.from({ length: 36 }, (_, i) => i + 1)
 const presenterAssignments = [
   ['Sergiu', [1, 2, 4, 27, 28]],
-  ['Levie', [5, 11, 12, 29, 30]],
+  ['Levie', [5, 11, 12, 29, 30, 31]],
   ['Nenad', [16, 17, 18, 22, 24, 33]],
   ['Cindy', [13, 15, 20, 25, 26]],
 ] as const

@@ -691,15 +691,16 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
     'Cindy’s features',
     'Off features',
   ])
-  for (const [presenter, count] of Object.entries({ Sergiu: 5, Levie: 5, Nenad: 6, Cindy: 5 })) {
+  for (const [presenter, count] of Object.entries({ Sergiu: 5, Levie: 6, Nenad: 6, Cindy: 5 })) {
     const assigned = panel.locator('.feature-list li').filter({
       has: page.getByText(presenter, { exact: true }),
     })
     await expect(assigned).toHaveCount(count)
     await expect(assigned.locator('.feature-toggle[aria-pressed=true]')).toHaveCount(count)
   }
-  await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(15)
+  await expect(panel.locator('.feature-toggle[aria-pressed=false]')).toHaveCount(14)
   for (const [presenter, order] of [
+    ['Levie', ['05', '11', '12', '29', '30', '31']],
     ['Nenad', ['16', '17', '18', '22', '24', '33']],
     ['Cindy', ['13', '15', '20', '25', '26']],
   ] as const) {
