@@ -3,6 +3,7 @@ import type { CSSProperties } from 'react'
 import { Check, Shield, Wifi, X } from 'lucide-react'
 import { consent } from './catalog'
 import { picture } from './Clinical'
+import { Dropdown } from './Dropdown'
 
 export function Consent({ done }: { done: () => void }) {
   const [step, setStep] = useState(0)
@@ -206,7 +207,15 @@ export function Cookies({ close }: { close: () => void }) {
 }
 export function Newsletter({ close }: { close: () => void }) {
   const [step, setStep] = useState(0)
-  const next = () => (step === 3 ? close() : setStep(step + 1))
+  const [feedback, setFeedback] = useState('')
+  const choices = step === 1
+    ? ['An insufficient number of popups', 'I miss the newsletter already']
+    : ['Extremely satisfied', 'Very extremely satisfied']
+  const next = () => {
+    setFeedback('')
+    if (step === 3) close()
+    else setStep(step + 1)
+  }
   return (
     <>
       <button
@@ -241,21 +250,13 @@ export function Newsletter({ close }: { close: () => void }) {
           <button className="primary">Subscribe (demo)</button>
         </form>
       ) : (
-        <label>
-          {step === 1 ? 'Reason' : 'Satisfaction'}
-          <select>
-            <option>
-              {step === 1
-                ? 'An insufficient number of popups'
-                : 'Extremely satisfied'}
-            </option>
-            <option>
-              {step === 1
-                ? 'I miss the newsletter already'
-                : 'Very extremely satisfied'}
-            </option>
-          </select>
-        </label>
+        <Dropdown
+          key={step}
+          label={step === 1 ? 'Reason' : 'Satisfaction'}
+          choices={choices.map((choice) => [choice, choice])}
+          value={feedback || choices[0]}
+          onChange={setFeedback}
+        />
       )}
       <button className="plain" onClick={next}>
         Close {step === 2 ? 'survey' : 'popup'}

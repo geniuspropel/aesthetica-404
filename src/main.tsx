@@ -13,6 +13,7 @@ import '@fontsource-variable/manrope'
 import '@fontsource-variable/cormorant-garamond'
 import './style.css'
 import { features } from './catalog'
+import { LanguagePicker } from './LanguagePicker'
 import { presenterScripts } from './presenterScripts'
 import { perform, rehearsal } from './rehearsal'
 import { AI, Doctors, Gallery, Pricing, Reviews, Simulator } from './Clinical'
@@ -572,35 +573,11 @@ function App() {
       case 30:
         return (
           <div className="card staged">
-            <label>
-              Language
-              <select
-                aria-label="Demonstration language"
-                value={selectedLanguage}
-                onChange={(e) => changeLanguage(e.target.value)}
-              >
-                <option value="" disabled>
-                  Choose a language
-                </option>
-                {[
-                  'English',
-                  'French',
-                  'German',
-                  'Spanish',
-                  'Latin',
-                  'Ancient Egyptian',
-                  'Klingon',
-                  'Surprise me',
-                ].map((name, i) => (
-                  <option
-                    key={name}
-                    value={['en', 'fr', 'de', 'es', 'la', 'eg', 'tl', 'mix'][i]}
-                  >
-                    {name}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <LanguagePicker
+              label="Demonstration language"
+              value={selectedLanguage}
+              onChange={changeLanguage}
+            />
             <h2>{words(lang)[8]}</h2>
             <p>{words(lang)[10]}</p>
             <button className="primary" onClick={() => go(0)}>

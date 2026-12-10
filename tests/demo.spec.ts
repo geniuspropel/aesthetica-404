@@ -182,7 +182,8 @@ inspect(
       ['Dry skin', 'Purchase a humidifier'],
       ['Acne', 'Clear your browser cookies'],
     ]) {
-      await page.getByLabel('Your concern').selectOption(concern)
+      await page.getByRole('button', { name: /^Your concern,/ }).click()
+      await page.getByRole('group', { name: 'Your concern' }).getByRole('button', { name: concern, exact: true }).click()
       await btn(page, 'Get recommendation').click()
       await expect(
         page.getByRole('heading', { name: result, exact: true }),
@@ -450,9 +451,11 @@ inspect(
       page.getByText('Dec · 100%', { exact: true }).first(),
     ).toBeVisible()
     await capture(page, 'dashboard')
-    await page.getByLabel('Metrics').selectOption('traffic')
+    await page.getByRole('button', { name: /^Metrics,/ }).click()
+    await btn(page, 'Traffic & conversion').click()
     await expect(page.locator('.charts .chart')).toHaveCount(4)
-    await page.getByLabel('Period').selectOption('latest')
+    await page.getByRole('button', { name: /^Period,/ }).click()
+    await btn(page, 'Latest three points').click()
     await expect(
       page.getByRole('button', { name: 'Jan: 12,000', exact: true }),
     ).toHaveCount(0)
@@ -484,14 +487,17 @@ inspect(
   28,
   'Newsletter runs through the entire bounded close loop',
   async (page) => {
-    for (const title of [
-      'Why did you close our newsletter popup?',
-      'How satisfied were you with our popup experience?',
-      'One more opportunity to subscribe.',
-    ]) {
-      await btn(page, 'Close dialog').click()
-      await expect(dialog(page)).toContainText(title)
-    }
+    await btn(page, 'Close dialog').click()
+    await expect(dialog(page)).toContainText('Why did you close our newsletter popup?')
+    await page.getByRole('button', { name: /^Reason,/ }).click()
+    await btn(page, 'I miss the newsletter already').click()
+    await expect(page.getByRole('button', { name: /^Reason,/ })).toContainText('I miss the newsletter already')
+    await btn(page, 'Close dialog').click()
+    await expect(dialog(page)).toContainText('How satisfied were you with our popup experience?')
+    await page.getByRole('button', { name: /^Satisfaction,/ }).click()
+    await btn(page, 'Very extremely satisfied').click()
+    await btn(page, 'Close dialog').click()
+    await expect(dialog(page)).toContainText('One more opportunity to subscribe.')
     await btn(page, 'Close dialog').click()
     await expect(dialog(page)).toHaveCount(0)
   },
@@ -533,12 +539,22 @@ inspect(
   30,
   'Language selector produces German, French and mixed navigation',
   async (page) => {
-    const select = page.getByLabel('Demonstration language')
-    await select.selectOption('en')
+    const picker = page.getByRole('button', { name: /^Demonstration language,/ })
+    const main = page.getByRole('main')
+    await picker.press('ArrowDown')
+    await expect(main.getByRole('button', { name: 'English', exact: true })).toBeFocused()
+    await page.keyboard.press('Escape')
+    await expect(picker).toBeFocused()
+    await expect(picker).toHaveAttribute('aria-expanded', 'false')
+    await picker.click()
+    await main.getByRole('button', { name: 'English', exact: true }).click()
     await expect(btn(page, 'Beratung buchen')).toBeVisible()
-    await select.selectOption('de')
+    await picker.click()
+    await main.getByRole('button', { name: 'German', exact: true }).click()
     await expect(btn(page, 'Réserver une consultation')).toBeVisible()
-    await select.selectOption('mix')
+    const footer = page.getByRole('contentinfo')
+    await footer.getByRole('button', { name: /^Language,/ }).click()
+    await footer.getByRole('button', { name: 'Surprise me', exact: true }).click()
     await expect(btn(page, 'Reservar consulta')).toBeVisible()
     await expect(btn(page, 'Behandlungen')).toBeVisible()
   },

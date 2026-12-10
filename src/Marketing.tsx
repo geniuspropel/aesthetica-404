@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowUpRight, Search as SearchIcon } from 'lucide-react'
+import { Dropdown } from './Dropdown'
 
 const seo = [
   ['Indexing', 'Disabled'],
@@ -272,25 +273,26 @@ export function Dashboard({ samples }: { samples: number }) {
             ● Congratulations. All strategic performance objectives exceeded.
           </p>
         </div>
-        <label>
-          Period
-          <select value={period} onChange={(e) => setPeriod(e.target.value)}>
-            <option value="all">Full reporting period</option>
-            <option value="latest">Latest three points</option>
-            <option value="early">First three points</option>
-          </select>
-        </label>
-        <label>
-          Metrics
-          <select
-            value={category}
-            onChange={(e) => setCategory(e.target.value)}
-          >
-            <option value="all">All metrics</option>
-            <option value="traffic">Traffic & conversion</option>
-            <option value="experience">Site experience</option>
-          </select>
-        </label>
+        <Dropdown
+          label="Period"
+          value={period}
+          onChange={setPeriod}
+          choices={[
+            ['all', 'Full reporting period'],
+            ['latest', 'Latest three points'],
+            ['early', 'First three points'],
+          ]}
+        />
+        <Dropdown
+          label="Metrics"
+          value={category}
+          onChange={setCategory}
+          choices={[
+            ['all', 'All metrics'],
+            ['traffic', 'Traffic & conversion'],
+            ['experience', 'Site experience'],
+          ]}
+        />
       </div>
       <div className="kpis">
         {kpis.map(([name, value]) => (

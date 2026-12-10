@@ -494,8 +494,47 @@ footer p {
   padding: 7px 10px;
   font-size: 12px;
 }
-footer label {
-  min-width: 135px;
+footer .dropdown {
+  min-width: 160px;
+}
+.dropdown {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.dropdown__trigger {
+  justify-content: space-between;
+  width: 100%;
+}
+.dropdown__options {
+  position: absolute;
+  z-index: 5;
+  top: calc(100% + 4px);
+  inset-inline: 0;
+  max-height: min(18rem, 45dvh);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+.dropdown[data-placement='above'] .dropdown__options {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+.dropdown__options button {
+  justify-content: space-between;
+  width: 100%;
+  padding: 7px 9px;
+  border-color: transparent;
+  text-align: left;
+}
+.dropdown__options button:focus-visible {
+  outline-offset: -2px;
 }
 .inner-page {
   max-width: 1700px;

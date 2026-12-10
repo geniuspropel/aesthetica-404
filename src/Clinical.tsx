@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, RotateCcw, Sparkles, Star, Undo2 } from 'lucide-react'
+import { Dropdown } from './Dropdown'
 
 export const picture = (name: string) => '/images/' + name + '.webp'
 
@@ -56,14 +57,12 @@ export function AI() {
     <div className="card staged">
       <Sparkles />
       <p>Tell us what you’d like to address.</p>
-      <label>
-        Your concern
-        <select value={concern} onChange={(e) => setConcern(e.target.value)}>
-          {Object.keys(recommendations).map((item) => (
-            <option key={item}>{item}</option>
-          ))}
-        </select>
-      </label>
+      <Dropdown
+        label="Your concern"
+        choices={Object.keys(recommendations).map((item) => [item, item])}
+        value={concern}
+        onChange={setConcern}
+      />
       <button
         className="primary"
         onClick={() => setResult(recommendations[concern])}

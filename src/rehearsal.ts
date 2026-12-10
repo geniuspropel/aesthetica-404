@@ -1,6 +1,6 @@
 export type RehearsalStep = {
   target?: string
-  action?: 'click' | 'select' | 'type' | 'slide' | 'hover' | 'scroll' | 'wait'
+  action?: 'click' | 'type' | 'slide' | 'hover' | 'scroll' | 'wait'
   value?: string
   duration?: number
 }
@@ -38,7 +38,8 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
   ],
   12: [
     primary,
-    { target: '.staged select', action: 'select', value: 'Acne' },
+    click('main .dropdown__trigger'),
+    click('main [data-value="Acne"]'),
     primary,
     wait(2300),
   ],
@@ -84,7 +85,8 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
     wait(1900),
   ],
   26: [
-    { target: '.dashboard-tools select', action: 'select', value: 'latest' },
+    click('.dashboard-tools .dropdown__trigger'),
+    click('.dashboard-tools [data-value="latest"]'),
     scroll,
     scroll,
     wait(2300),
@@ -101,11 +103,10 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
     click('.chat .wrap button:last-child'),
   ],
   30: [
-    ...['en', 'de', 'mix'].map((value): RehearsalStep => ({
-      target: '.staged select',
-      action: 'select',
-      value,
-    })),
+    ...['en', 'de', 'mix'].flatMap((value) => [
+      click('main .dropdown__trigger'),
+      click('main [data-value="' + value + '"]'),
+    ]),
     wait(2200),
   ],
   31: [
@@ -150,11 +151,6 @@ export function perform(
         clientY: y,
       }),
     )
-    return
-  }
-  if (step.action === 'select' && element instanceof HTMLSelectElement) {
-    element.value = step.value!
-    element.dispatchEvent(new Event('change', { bubbles: true }))
     return
   }
   if (

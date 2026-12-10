@@ -12,6 +12,7 @@ import {
 } from 'lucide-react'
 import { features, treatments } from './catalog'
 import { picture } from './Clinical'
+import { LanguagePicker } from './LanguagePicker'
 
 export const destinations = [
   ['Face', 101],
@@ -602,32 +603,7 @@ export function Footer({
           </button>
         ))}
       </div>
-      <label>
-        Language
-        <select
-          aria-label="Language"
-          value={lang}
-          onChange={(e) => setLang(e.target.value)}
-        >
-          <option value="" disabled>
-            Choose a language
-          </option>
-          {[
-            ['en', 'English'],
-            ['fr', 'French'],
-            ['de', 'German'],
-            ['es', 'Spanish'],
-            ['la', 'Latin'],
-            ['eg', 'Ancient Egyptian'],
-            ['tl', 'Klingon'],
-            ['mix', 'Surprise me'],
-          ].map(([value, label]) => (
-            <option key={value} value={value}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </label>
+      <LanguagePicker value={lang} onChange={setLang} above />
     </footer>
   )
 }
