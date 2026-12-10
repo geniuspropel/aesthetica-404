@@ -87,7 +87,8 @@ function App() {
   const [presenter, setPresenter] = useState(panelByURL)
   const [panel, setPanel] = useState(panelByURL)
   const [recording, setRecording] = useState(false)
-  const [clicks, setClicks] = useState(false)
+  const [clickPreference, setClickPreference] = useState<boolean | null>(null)
+  const clicks = clickPreference ?? !presentation
   const [clickMark, setClickMark] = useState<{
     x: number
     y: number
@@ -201,6 +202,8 @@ function App() {
     setSelectedLanguage('')
     setDevice(null)
     setFeature(1)
+    setClickPreference(null)
+    setClickMark(undefined)
     setPresentation(false)
     setGate(true)
     setOverlay(1)
@@ -886,7 +889,7 @@ function App() {
             <button aria-pressed={notes} onClick={() => setNotes(!notes)}>
               Presenter notes
             </button>
-            <button aria-pressed={clicks} onClick={() => setClicks(!clicks)}>
+            <button aria-pressed={clicks} onClick={() => setClickPreference(!clicks)}>
               Click indicators
             </button>
             <button

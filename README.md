@@ -39,7 +39,7 @@ Import this directory as a Vercel project, select the **Vite** framework preset 
 | Visitor Mode | Combine the enabled gags into one patient journey. Features without an assigned presenter start off. Use Reset entire website to restore the defaults and restart entry. |
 | Presenter notes | Read the corporate justification, demonstration instructions, punchline and suggested next stop. |
 | Recording mode | Hide the toolbar. Open the shortcut and select Exit recording mode to restore the panel. |
-| Click indicators | Show a short gold ring where clicks land. |
+| Click indicators | Show a short gold ring where clicks land. On by default in Visitor View. |
 | Start / resume autoplay | Run a timed walkthrough with a simulated pointer. Reopen the panel to pause. Use the manual controls when narrating a feature in detail. |
 | Emergency recovery | Restore navigation from any popup, closure, shutdown or simulated deployment. |
 
