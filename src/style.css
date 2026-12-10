@@ -1185,6 +1185,7 @@ footer label {
   margin: 3px 0;
 }
 .success {
+  position: relative;
   text-align: center;
 }
 .success svg,
@@ -1199,21 +1200,89 @@ footer label {
   padding: 0;
   line-height: 1.8;
 }
-.snow {
+.finale-fireworks {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  background: radial-gradient(ellipse at 7% 52%, #30644532, transparent 45%),
+    radial-gradient(ellipse at 93% 46%, #812d4033, transparent 45%);
 }
-.snow span {
+.firework-burst {
+  --burst-radius: calc(clamp(38px, 8vw, 104px) * var(--burst-size));
   position: absolute;
-  top: -25px;
-  color: #dfc484;
-  animation: snow 3s ease-in forwards;
 }
-@keyframes snow {
+.firework-burst::before,
+.firework-burst::after {
+  position: absolute;
+  content: '';
+  opacity: 0;
+}
+.firework-burst::before {
+  width: 3px;
+  height: 28px;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, transparent);
+  box-shadow: 0 -3px 8px currentColor;
+  animation: firework-rise 0.5s ease-out var(--burst-delay) both;
+}
+.firework-burst::after {
+  inset: -15px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  animation: firework-ring 0.7s ease-out calc(var(--burst-delay) + 0.42s) both;
+}
+.firework-ray {
+  position: absolute;
+}
+.firework-ray::before {
+  position: absolute;
+  content: '';
+  width: 3px;
+  height: 12px;
+  border-radius: 50%;
+  background: linear-gradient(#fff6de, currentColor 45%, transparent);
+  box-shadow: 0 -3px 8px currentColor;
+  animation: firework-spark 1.45s ease-out calc(var(--burst-delay) + 0.42s) both;
+}
+@keyframes firework-rise {
+  from { opacity: 0; transform: translateY(145px) scaleY(1.4); }
+  35% { opacity: 0.8; }
+  to { opacity: 0; transform: translateY(0) scaleY(0.25); }
+}
+@keyframes firework-ring {
+  from { opacity: 0.6; transform: scale(0.25); }
+  to { opacity: 0; transform: scale(2.6); }
+}
+@keyframes firework-spark {
+  from { opacity: 0; transform: translateY(0) scaleY(0.35); }
+  20% { opacity: 1; }
+  65% {
+    opacity: 0.8;
+    transform: translateY(calc(var(--burst-radius) * var(--ray-length) * -0.82));
+  }
   to {
-    transform: translate(25px, 470px) rotate(150deg);
     opacity: 0;
+    transform: translateY(calc(var(--burst-radius) * var(--ray-length) * -1)) scaleY(0.25);
+  }
+}
+.finale-flake {
+  position: absolute;
+  top: -20px;
+  color: #f8ddb0;
+  font-size: 14px;
+  animation: finale-flurry 4s ease-in both;
+}
+@keyframes finale-flurry {
+  from { opacity: 0; }
+  20%, 55% { opacity: 0.75; }
+  to {
+    transform: translate(24px, 470px) rotate(130deg);
+    opacity: 0;
+  }
+}
+@media (max-width: 680px) {
+  .finale-fireworks {
+    mask-image: linear-gradient(#000, #0005 32%, #0005 70%, #000);
   }
 }
 .shutdown {
@@ -1511,8 +1580,8 @@ footer label {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
-  .snow span {
-    animation: none;
+  .finale-fireworks {
+    display: none;
   }
 }
 @media (max-width: 440px) {

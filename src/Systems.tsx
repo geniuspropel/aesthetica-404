@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import type { CSSProperties } from 'react'
 import { Check, Shield, Wifi, X } from 'lucide-react'
 import { consent } from './catalog'
 import { picture } from './Clinical'
@@ -495,6 +496,63 @@ const stages = [
   'Finalising digital invisibility…',
   'Deployment successful.',
 ]
+const finaleBursts = [
+  { x: 16, y: 28, color: '#ffd47a', delay: 0, size: 1.1 },
+  { x: 84, y: 30, color: '#fa7582', delay: 0.32, size: 1 },
+  { x: 10, y: 76, color: '#69dca6', delay: 0.72, size: 0.8 },
+  { x: 91, y: 70, color: '#fcecd5', delay: 1.08, size: 0.7 },
+  { x: 28, y: 19, color: '#fa7582', delay: 1.46, size: 0.65 },
+  { x: 73, y: 21, color: '#69dca6', delay: 1.82, size: 0.75 },
+  { x: 19, y: 64, color: '#fcecd5', delay: 2.32, size: 0.84 },
+  { x: 80, y: 62, color: '#ffd47a', delay: 2.64, size: 1.12 },
+  { x: 12, y: 36, color: '#fa7582', delay: 3.2, size: 0.87 },
+  { x: 88, y: 32, color: '#69dca6', delay: 3.45, size: 1.02 },
+]
+
+function FinaleFireworks() {
+  return (
+    <div className="finale-fireworks" aria-hidden="true">
+      {finaleBursts.map(({ x, y, color, delay, size }) => (
+        <div
+          key={delay}
+          className="firework-burst"
+          style={
+            {
+              left: x + '%',
+              top: y + '%',
+              color,
+              '--burst-delay': delay + 's',
+              '--burst-size': size,
+            } as CSSProperties
+          }
+        >
+          {Array.from({ length: 24 }, (_, i) => (
+            <span
+              key={i}
+              className="firework-ray"
+              style={
+                {
+                  transform: `rotate(${i * 15 + delay * 11}deg)`,
+                  '--ray-length': i % 3 === 0 ? 0.62 : i % 2 === 0 ? 1 : 0.85,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+      ))}
+      {Array.from({ length: 18 }, (_, i) => (
+        <span
+          key={i}
+          className="finale-flake"
+          style={{ left: ((i * 17 + 4) % 100) + '%', animationDelay: i * 0.13 + 's' }}
+        >
+          {i % 3 === 0 ? '❄' : '✦'}
+        </span>
+      ))}
+    </div>
+  )
+}
+
 export function Finale() {
   const [phase, setPhase] = useState(-1)
   useEffect(() => {
@@ -509,6 +567,7 @@ export function Finale() {
         <span>● Production</span>
       </div>
       <div className="deploy-content">
+        {phase === 10 && <FinaleFireworks />}
         {phase < 6 ? (
           <>
             <h2>Production deployment</h2>
@@ -557,22 +616,7 @@ export function Finale() {
                 ))}
             </ul>
             {phase === 10 && (
-              <>
-                <strong>100% OF STRATEGIC OBJECTIVES ACHIEVED</strong>
-                <div className="snow" aria-hidden="true">
-                  {Array.from({ length: 12 }, (_, i) => (
-                    <span
-                      key={i}
-                      style={{
-                        left: i * 9 + '%',
-                        animationDelay: i * 0.17 + 's',
-                      }}
-                    >
-                      ✦
-                    </span>
-                  ))}
-                </div>
-              </>
+              <strong>100% OF STRATEGIC OBJECTIVES ACHIEVED</strong>
             )}
           </div>
         )}

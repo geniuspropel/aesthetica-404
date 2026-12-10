@@ -710,6 +710,7 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await btn(page, 'Enable all features').click()
   await btn(page, 'Trigger grand finale').click()
   await btn(page, 'Launch Website').click()
+  await expect(page.locator('.finale-fireworks')).toHaveCount(0)
   await expect(
     page.getByText('Removing unnecessary accessibility features…'),
   ).toBeVisible()
@@ -719,7 +720,13 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await expect(page.getByText('Nobody can find it.')).toBeVisible()
   await expect(page.getByText('Nobody can load it.')).toBeVisible()
   await expect(page.getByText('Nobody can use it.')).toBeVisible()
+  const fireworks = page.locator('.finale-fireworks')
+  await expect(fireworks.locator('.firework-burst')).toHaveCount(10)
+  await expect(fireworks).toBeVisible()
   await capture(page, 'finale')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(fireworks).toBeHidden()
+  await expect(page.getByText('100% OF STRATEGIC OBJECTIVES ACHIEVED')).toBeVisible()
   await page.keyboard.press('Control+Shift+p')
   await btn(page, 'Emergency recovery').click()
   await expect(
