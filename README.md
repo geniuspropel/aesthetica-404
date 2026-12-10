@@ -68,7 +68,7 @@ Every row has a Playwright browser check. The integration suite separately cover
 | 15 | [Patient Testimonials](http://localhost:3000/?feature=15) | Cycle through reviews. Every complaint is five stars. | Implemented and browser-tested |
 | 16 | [Interactive Treatment Simulator](http://localhost:3000/?feature=16) | Apply several treatments and watch the facelift pull the cheeks and jaw upward. The changes build into an exaggerated transformation. | Implemented and browser-tested |
 | 17 | [Intelligent Booking Button](http://localhost:3000/?feature=17) | Approach the button five times. The button finally gives in. | Implemented and browser-tested |
-| 18 | [Comprehensive Consultation Form](http://localhost:3000/?feature=18) | Use presenter Auto-fill Demo Data, then submit. A validation error clears all 84 fields. | Implemented and browser-tested |
+| 18 | [Comprehensive Consultation Form](http://localhost:3000/?feature=18) | Use Auto-fill Demo Data, then submit. A validation error clears all 84 fields. | Implemented and browser-tested |
 | 19 | [Date-of-Birth Selector](http://localhost:3000/?feature=19) | Page backwards a month at a time. The calendar starts in December 2026. | Implemented and browser-tested |
 | 20 | [Advanced CAPTCHA](http://localhost:3000/?feature=20) | Select an image, then retry. Every selection fails. | Implemented and browser-tested |
 | 21 | [Appointment Availability](http://localhost:3000/?feature=21) | Select a date in December 2047. The next availability moves to January 2048. | Implemented and browser-tested |

@@ -104,7 +104,7 @@ export const features = [
   [
     'Comprehensive Consultation Form',
     'Only the most committed enquiries make it through.',
-    'Use presenter Auto-fill Demo Data, then submit.',
+    'Use Auto-fill Demo Data, then submit.',
     'A validation error clears all 84 fields.',
   ],
   [

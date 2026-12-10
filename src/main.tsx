@@ -538,7 +538,6 @@ function App() {
       case 18:
         return (
           <Consultation
-            presenter={presenter || presentation}
             actions={
               <>
                 {[19, 20, 21]

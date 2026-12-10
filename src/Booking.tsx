@@ -136,13 +136,7 @@ const fields = [
   'Preferred paperclip finish',
 ]
 
-export function Consultation({
-  presenter,
-  actions,
-}: {
-  presenter: boolean
-  actions?: React.ReactNode
-}) {
+export function Consultation({ actions }: { actions?: React.ReactNode }) {
   const form = useRef<HTMLFormElement>(null)
   const [error, setError] = useState(false)
   return (
@@ -160,23 +154,21 @@ export function Consultation({
         <p>
           All 84 fields are required. Use fictional demonstration values only.
         </p>
-        {presenter && (
-          <button
-            type="button"
-            onClick={() => {
-              form.current
-                ?.querySelectorAll('input')
-                .forEach(
-                  (input, i) =>
-                    (input.value =
-                      i === 0 ? 'Alex Example' : 'Demo response ' + (i + 1)),
-                )
-              setError(false)
-            }}
-          >
-            Auto-fill Demo Data
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => {
+            form.current
+              ?.querySelectorAll('input')
+              .forEach(
+                (input, i) =>
+                  (input.value =
+                    i === 0 ? 'Alex Example' : 'Demo response ' + (i + 1)),
+              )
+            setError(false)
+          }}
+        >
+          Auto-fill Demo Data
+        </button>
       </div>
       {actions && <div className="controls wrap">{actions}</div>}
       {error && (

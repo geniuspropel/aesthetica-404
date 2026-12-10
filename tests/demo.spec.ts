@@ -636,7 +636,9 @@ test('Visitor journey reaches cookies, newsletter, booking and the consultation 
   await expect(
     page.getByRole('heading', { name: 'Consultation form' }),
   ).toBeVisible()
-  await expect(btn(page, 'Auto-fill Demo Data')).toHaveCount(0)
+  await btn(page, 'Auto-fill Demo Data').click()
+  await expect(page.locator('.field-grid input').first()).toHaveValue('Alex Example')
+  await expect(page.locator('.field-grid input').last()).toHaveValue('Demo response 84')
   await btn(page, 'Exit website').click()
   await expect(dialog(page)).toContainText('your current face?')
   await page.keyboard.press('Escape')
