@@ -547,10 +547,15 @@ inspect(
   31,
   'All satisfaction choices result in a perfect chart',
   async (page) => {
-    await expect(page.getByRole('radio')).toHaveCount(4)
-    await page.getByLabel('Life-changing experience.').check()
+    await expect(page.getByRole('radio')).toHaveCount(9)
+    await page.getByLabel('Saved it for my next visit').check()
+    await page.getByLabel('A valuable lesson in rejection').check()
+    await btn(page, 'Submit response').click()
+    await expect(page.getByRole('progressbar')).toHaveCount(0)
+    await page.getByLabel('My enemies, with a glowing endorsement').check()
     await btn(page, 'Submit response').click()
     await expect(page.getByRole('progressbar')).toHaveAttribute('value', '100')
+    await expect(page.getByText('All feedback has been translated into praise.')).toBeVisible()
   },
 )
 inspect(

@@ -81,7 +81,7 @@ Every row has a Playwright browser check. The integration suite separately cover
 | 28 | [Newsletter Retention System](http://localhost:3000/?feature=28) | Close each popup in turn. The invitation returns once more. | Implemented and browser-tested |
 | 29 | [Advanced AI Customer Support](http://localhost:3000/?feature=29) | Ask one of the sample questions. The assistant sends you back to itself. | Implemented and browser-tested |
 | 30 | [Multilingual Support](http://localhost:3000/?feature=30) | Select English, German or Surprise me. The visible language ignores your choice. | Implemented and browser-tested |
-| 31 | [Customer Satisfaction Survey](http://localhost:3000/?feature=31) | Choose any answer and submit. All responses count as praise. | Implemented and browser-tested |
+| 31 | [Customer Satisfaction Survey](http://localhost:3000/?feature=31) | Answer all three questions and submit. All responses count as praise. | Implemented and browser-tested |
 | 32 | [Sustainable Web Development](http://localhost:3000/?feature=32) | Start the countdown and wait 30 seconds. The site shuts down and clears progress. | Implemented and browser-tested |
 | 33 | [Advanced Cybersecurity](http://localhost:3000/?feature=33) | Submit a made-up password. New requirements appear while strength stays at 0%. | Implemented and browser-tested |
 | 34 | [Maximum Image Quality](http://localhost:3000/?feature=34) | Reload the image in horizontal strips. A 16-pixel icon is billed at 847 MB. | Implemented and browser-tested |

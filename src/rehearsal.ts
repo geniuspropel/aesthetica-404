@@ -108,7 +108,13 @@ export const rehearsal: Record<number, RehearsalStep[]> = {
     })),
     wait(2200),
   ],
-  31: [click('.staged input[type=radio]'), primary, wait(2200)],
+  31: [
+    click('input[name="loading"]'),
+    click('input[name="booking"]'),
+    click('input[name="recommendation"]'),
+    primary,
+    wait(2200),
+  ],
   32: [primary, wait(31_000)],
   33: [
     {

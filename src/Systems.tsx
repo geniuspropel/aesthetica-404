@@ -341,6 +341,36 @@ export function Chat() {
     </div>
   )
 }
+const surveyQuestions = [
+  {
+    name: 'loading',
+    question: 'What did you do with the extra 3% when the site loaded to 103%?',
+    answers: [
+      'Saved it for my next visit',
+      'Put it towards the needle activation fee',
+      'Kept it as proof that the page actually loaded',
+    ],
+  },
+  {
+    name: 'booking',
+    question: 'How would you describe chasing the Book Now button?',
+    answers: [
+      'The best cardio I’ve had all week',
+      'A valuable lesson in rejection',
+      'I let it win. It needed the confidence.',
+    ],
+  },
+  {
+    name: 'recommendation',
+    question: 'Who would you recommend our website to?',
+    answers: [
+      'A friend with an afternoon to spare',
+      'My dentist, who still owns a fax machine',
+      'My enemies, with a glowing endorsement',
+    ],
+  },
+]
+
 export function Survey({
   onVote,
   samples,
@@ -350,8 +380,8 @@ export function Survey({
 }) {
   const [voted, setVoted] = useState(false)
   return (
-    <div className="card staged">
-      <h2>How satisfied are you with the website?</h2>
+    <div className="card staged satisfaction-survey">
+      <h2>How satisfied were you, officially?</h2>
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -359,16 +389,16 @@ export function Survey({
           setVoted(true)
         }}
       >
-        {[
-          'Extremely satisfied',
-          'Very extremely satisfied',
-          'Life-changing experience',
-          'Best website I have ever visited',
-        ].map((choice) => (
-          <label className="radio" key={choice}>
-            <input required type="radio" name="satisfaction" />
-            {choice}.
-          </label>
+        {surveyQuestions.map(({ name, question, answers }) => (
+          <fieldset key={name}>
+            <legend>{question}</legend>
+            {answers.map((answer) => (
+              <label className="radio" key={answer}>
+                <input required type="radio" name={name} value={answer} />
+                {answer}
+              </label>
+            ))}
+          </fieldset>
         ))}
         <button className="primary">Submit response</button>
       </form>
@@ -376,6 +406,7 @@ export function Survey({
         <div className="result">
           <h2>100% customer satisfaction</h2>
           <progress max="100" value="100" />
+          <p>All feedback has been translated into praise.</p>
           <p>
             {samples} demonstration {samples === 1 ? 'response' : 'responses'}{' '}
             recorded.

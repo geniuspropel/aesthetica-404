@@ -168,9 +168,9 @@ export const presenterScripts: Readonly<Record<number, readonly string[]>> = {
     'If you can’t decide, hit “Surprise me.” Now different parts of the site speak different languages. You can practise three languages without leaving the homepage.',
   ],
   31: [
-    'We always ask visitors how satisfied they are. Here are the available answers.',
-    '[Show the choices and submit one.]',
-    'The results are in. Everyone’s satisfied. Our questionnaire gave people several ways to tell us how much.',
+    'We asked visitors about the things that really matter. The extra 3% of loading, the booking button, and who they’d recommend us to.',
+    '[Answer all three questions. Try recommending the site to your enemies, then submit.]',
+    'The results are in. Even the people who recommended us to their enemies counted as satisfied.',
   ],
   32: [
     'To save energy, the site turns itself off after 30 seconds of inactivity.',
