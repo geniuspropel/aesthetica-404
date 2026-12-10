@@ -63,7 +63,7 @@ export function Keywords() {
     </div>
   )
 }
-export function Search({ go }: { go: (page: number) => void }) {
+export function Search() {
   const [input, setInput] = useState('')
   const [search, setSearch] = useState('')
   const [offset, setOffset] = useState(0)
@@ -71,10 +71,6 @@ export function Search({ go }: { go: (page: number) => void }) {
     const query = text.trim().toLowerCase()
     setInput(text)
     setOffset(0)
-    if (query === 'contact') {
-      go(36)
-      return
-    }
     setSearch(query)
   }
   const irrelevant = [
@@ -141,6 +137,11 @@ export function Search({ go }: { go: (page: number) => void }) {
                   Next results
                 </button>
               </div>
+            </>
+          ) : search === 'contact' ? (
+            <>
+              <h2>Contact us by fax</h2>
+              <p>Our fax number is available upon request by fax.</p>
             </>
           ) : search === 'pricing' ? (
             <>

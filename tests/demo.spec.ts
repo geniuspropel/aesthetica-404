@@ -408,6 +408,7 @@ inspect(
   async (page) => {
     for (const [term, result] of [
       ['Botox', '4,827 results'],
+      ['Contact', 'Contact us by fax'],
       ['Pricing', 'Privacy policy'],
       ['Doctors', 'Cookie policy'],
       ['Aesthetica 404', 'Did you mean Lumière Aesthetics?'],
@@ -430,8 +431,9 @@ inspect(
       .getByRole('button', { name: 'Contact', exact: true })
       .click()
     await expect(
-      page.getByRole('heading', { name: '404 — Page not found.' }),
+      page.getByRole('heading', { name: 'Contact us by fax' }),
     ).toBeVisible()
+    await expect(page.getByText('Our fax number is available upon request by fax.')).toBeVisible()
   },
 )
 inspect(

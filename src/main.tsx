@@ -575,7 +575,7 @@ function App() {
       case 24:
         return <Keywords />
       case 25:
-        return <Search go={go} />
+        return <Search />
       case 26:
         return <Dashboard samples={samples} />
       case 29:
