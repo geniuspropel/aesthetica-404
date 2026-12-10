@@ -593,6 +593,7 @@ export function Footer({
           ['Satisfaction survey', 31],
           ['Patient portal', 33],
           ['Maximum keyword optimisation', 24],
+          ['Performance Dashboard', 26],
         ].map(([text, id]) => (
           <button key={id} onClick={() => go(Number(id))}>
             {text}
