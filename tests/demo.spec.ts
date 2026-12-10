@@ -651,6 +651,15 @@ test('Presenter controls, keyboard shortcuts, notes and finale recovery', async 
   await page.goto('/?presenter=true')
   const panel = page.getByRole('complementary', { name: 'Presenter controls' })
   await expect(panel.locator('.feature-list li')).toHaveCount(36)
+  await expect(panel.getByRole('button', { name: 'Open script' })).toHaveCount(36)
+  const searchFeature = panel.locator('.feature-list li').filter({
+    has: page.getByRole('button', { name: /25 Internal Website Search/ }),
+  })
+  await searchFeature.getByRole('button', { name: 'Open script' }).click()
+  await expect(searchFeature.locator('.feature-script')).toContainText('send them a fax')
+  await expect(searchFeature.locator('.feature-script')).toBeVisible()
+  await searchFeature.getByRole('button', { name: 'Close script' }).click()
+  await expect(searchFeature.locator('.feature-script')).toBeHidden()
   await expect(panel.locator('.feature-group h3')).toHaveText([
     'Sergiu’s features',
     'Levie’s features',

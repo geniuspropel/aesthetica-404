@@ -13,6 +13,7 @@ import '@fontsource-variable/manrope'
 import '@fontsource-variable/cormorant-garamond'
 import './style.css'
 import { features } from './catalog'
+import { presenterScripts } from './presenterScripts'
 import { perform, rehearsal } from './rehearsal'
 import { AI, Doctors, Gallery, Pricing, Reviews, Simulator } from './Clinical'
 import { Calendar, Captcha, Chase, Consultation, ExitPrompt } from './Booking'
@@ -105,6 +106,7 @@ function App() {
   }>()
   const [notes, setNotes] = useState(false)
   const [query, setQuery] = useState('')
+  const [openScript, setOpenScript] = useState<number | null>(null)
   const [disabled, setDisabled] = useState(() =>
     defaultDisabledFeatures.filter((id) => id !== deepFeature),
   )
@@ -978,30 +980,52 @@ function App() {
                 <ol className="feature-list">
                   {matches.map(({ name, id }) => (
                     <li key={id} className={id === feature ? 'current' : ''}>
-                      <button
-                        onClick={() => {
-                          jump(id)
-                          setPanel(false)
-                        }}
+                      <div className="feature-row">
+                        <button
+                          onClick={() => {
+                            jump(id)
+                            setPanel(false)
+                          }}
+                        >
+                          <span>{String(id).padStart(2, '0')}</span>
+                          {name}
+                          <ArrowRight size={13} />
+                        </button>
+                        <span className="feature-presenter">
+                          {featurePresenters[id] ?? '—'}
+                        </span>
+                        <button
+                          className="feature-toggle"
+                          aria-label={
+                            (disabled.includes(id) ? 'Activate ' : 'Deactivate ') +
+                            name
+                          }
+                          aria-pressed={!disabled.includes(id)}
+                          onClick={() => changeFeature(id)}
+                        >
+                          {disabled.includes(id) ? 'Off' : 'On'}
+                        </button>
+                        <button
+                          className="feature-script-toggle"
+                          type="button"
+                          aria-expanded={openScript === id}
+                          aria-controls={'feature-script-' + id}
+                          onClick={() => setOpenScript(openScript === id ? null : id)}
+                        >
+                          {openScript === id ? 'Close script' : 'Open script'}
+                        </button>
+                      </div>
+                      <div
+                        className="feature-script"
+                        id={'feature-script-' + id}
+                        hidden={openScript !== id}
                       >
-                        <span>{String(id).padStart(2, '0')}</span>
-                        {name}
-                        <ArrowRight size={13} />
-                      </button>
-                      <span className="feature-presenter">
-                        {featurePresenters[id] ?? '—'}
-                      </span>
-                      <button
-                        className="feature-toggle"
-                        aria-label={
-                          (disabled.includes(id) ? 'Activate ' : 'Deactivate ') +
-                          name
-                        }
-                        aria-pressed={!disabled.includes(id)}
-                        onClick={() => changeFeature(id)}
-                      >
-                        {disabled.includes(id) ? 'Off' : 'On'}
-                      </button>
+                        {presenterScripts[id].map((line) => (
+                          <p key={line}>
+                            {line.startsWith('[') ? <em>{line}</em> : line}
+                          </p>
+                        ))}
+                      </div>
                     </li>
                   ))}
                 </ol>

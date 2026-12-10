@@ -1307,9 +1307,36 @@ footer label {
   list-style: none;
 }
 .feature-list li {
+  margin: 4px 0;
+}
+.feature-row {
   display: flex;
   gap: 5px;
-  margin: 4px 0;
+  align-items: stretch;
+}
+.feature-row .feature-script-toggle {
+  align-self: center;
+  flex: 0 0 auto;
+  padding: 7px 3px;
+  border: 0;
+  background: transparent;
+  color: #71532d;
+  font-size: 11px;
+  white-space: nowrap;
+  text-decoration: underline;
+}
+.feature-script {
+  margin: 4px 0 10px;
+  padding: 10px 12px;
+  border-left: 2px solid var(--gold);
+  background: #f2eade;
+  font-size: 13px;
+}
+.feature-script p {
+  margin: 0 0 8px;
+}
+.feature-script p:last-child {
+  margin-bottom: 0;
 }
 .feature-list li button:first-child {
   flex: 1;
@@ -1553,5 +1580,17 @@ footer label {
     right: 11px;
     padding: 2px 6px;
     font-size: 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  .feature-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+  }
+  .feature-row .feature-script-toggle {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 4px 3px;
   }
 }
